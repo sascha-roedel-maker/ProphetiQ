@@ -60,6 +60,27 @@
    return lines.length?[{date:h.date,sold:lines.reduce((s,[,v])=>s+v,0)}]:[];
   }));
  }
+ // A transparent forecast: comparable recorded weekdays, otherwise all recorded prior days.
+ function estimateCounts(rows,date){
+  if(!validDate(date))return{avg:null,n:0,basis:'none'};
+  const byDay=new Map();for(const r of rows||[])if(validDate(r?.date)&&r.date<date&&Number.isSafeInteger(r.sold)&&r.sold>=0)byDay.set(r.date,r.sold);
+  const target=new Date(date+'T12:00:00Z').getUTCDay(),all=[...byDay.entries()],same=all.filter(([d])=>new Date(d+'T12:00:00Z').getUTCDay()===target);
+  const chosen=same.length?same:all;
+  return {avg:avg(chosen.map(([,sold])=>sold)),n:chosen.length,basis:same.length?'weekday':chosen.length?'all':'none'};
+ }
+ function lineEstimates(history,names,date,demo=false,canonical=x=>x){
+  const unique=[...new Map(names.filter(x=>clean(x)&&!isSupplement(x)&&!/^(roth|schwabach)$/i.test(clean(x))).map(x=>[norm(canonical(x)),canonical(x)])).values()];
+  return unique.map(name=>{
+   const counts=[];
+   for(const h of history||[]){
+    if(!validDate(h?.date))continue;
+    const entries=Object.entries(h.productLines||{}).filter(([k,v])=>norm(canonical(k))===norm(name)&&Number.isSafeInteger(v)&&v>=0);
+    if(entries.length){const match=entries.find(([k])=>norm(k)===norm(name))||entries[0];counts.push({date:h.date,sold:match[1]});continue}
+    if(demo){const valid=(h.dishes||[]).filter(d=>!isSupplement(d?.line)&&!isMorning(d)&&norm(canonical(d?.line))===norm(name)&&Number.isSafeInteger(d.sold)&&d.sold>=0);if(valid.length)counts.push({date:h.date,sold:valid.reduce((sum,d)=>sum+d.sold,0)})}
+   }
+   return{name,...estimateCounts(counts,date)};
+  });
+ }
  let mounted=false,adapter=null,period='lunch';
  const el=id=>document.getElementById(id);
  function node(tag,txt,cls){const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n}
@@ -96,6 +117,22 @@
   refresh();
  }
  function currentRows(){return rows(adapter.state().morningSpecials)}
+ function forecastCards(host,items){
+  const output=[];
+  for(const item of items){
+   const card=node('section',undefined,'qp-estimate');
+   card.append(node('h3',item.name),node('div',fmt(item.avg),'qp-estimate-value'),node('span','erwartete Essen','qp-estimate-unit'));
+   const basis=item.n===0?'Noch keine Verkaufszahlen':item.n+' '+(item.basis==='weekday'?(item.n===1?'vergleichbarer Wochentag':'vergleichbare Wochentage'):(item.n===1?'erfasster Tag':'erfasste Tage'));
+   card.append(node('small',basis,'qp-estimate-basis'));output.push(card);
+  }
+  host.replaceChildren(...output);
+ }
+ function renderEstimates(){
+  if(!mounted)return;const date=el('qpForecastDate').value,state=adapter.state();
+  const names=adapter.lineNames(),lines=lineEstimates(state.history,names,date,state.demo,adapter.canonicalLine);
+  forecastCards(el('qpLunchEstimate'),lines);
+  const data=currentRows();forecastCards(el('qpMorningEstimate'),SITES.map(site=>({name:site.name,...estimateCounts(data.filter(r=>r.site===site.id),date)})));
+ }
  function renderBreakfast(){
   const data=currentRows(),query=el('qpMorningQuery').value,sharedMax=Math.max(1,...SITES.flatMap(site=>week(data.filter(x=>x.site===site.id)).map(x=>x.avg??0)));
   for(const site of SITES){
@@ -124,7 +161,7 @@
   e.preventDefault();const inputs={};for(const site of SITES)inputs[site.id]={name:el('qpName'+site.id).value,sold:el('qpSold'+site.id).value};
   const state=adapter.state(),previous=state.morningSpecials,txt=el('qpMorningStatus');
   try{const next=saveDay(previous,el('qpDate').value,inputs);state.morningSpecials=next;if(!adapter.save()){state.morningSpecials=previous;throw Error('Lokales Speichern fehlgeschlagen.');}
-    txt.textContent='Gespeichert ✓';txt.className='statusline ok';renderBreakfast();renderMorningMenu();
+    txt.textContent='Gespeichert ✓';txt.className='statusline ok';renderEstimates();renderBreakfast();renderMorningMenu();
   }catch(err){txt.textContent=err.message;txt.className='statusline warn'}
  }
  function renderMorningMenu(){
@@ -135,10 +172,10 @@
    const card=section(item.name);for(const site of SITES){const found=dishes(data.filter(x=>x.site===site.id&&norm(x.name)===norm(item.name)));card.append(node('h4',site.name),dishView(found,1));}host.append(card)
   }
  }
- function refresh(){if(!mounted)return;renderBreakfast();renderLunch();renderMorningMenu()}
+ function refresh(){if(!mounted)return;renderEstimates();renderBreakfast();renderLunch();renderMorningMenu()}
  function mount(config){
   if(mounted)return;adapter=config;mounted=true;
-  el('qpDate').value=config.today();el('qpDate').max=config.today();el('qpMenuDate').value=config.nextDate();
+  el('qpDate').value=config.today();el('qpDate').max=config.today();el('qpMenuDate').value=config.nextDate();el('qpForecastDate').value=config.nextDate();el('qpForecastDate').addEventListener('change',renderEstimates);
   el('qpDate').addEventListener('change',populateDate);
   el('qpMorningQuery').addEventListener('input',renderBreakfast);
   el('qpLunchQuery').addEventListener('input',renderLunch);
@@ -147,5 +184,5 @@
   for(const key of ['Forecast','Menu'])for(const p of ['morning','lunch'])el('qp'+key+p).addEventListener('click',()=>showPeriod(p));
   populateDate();showPeriod('lunch');
  }
- return{isMorning,isSupplement,rows,saveDay,week,dishes,lunchWeek,formatPortions:fmt,mount,refresh,populateDate};
+ return{isMorning,isSupplement,rows,saveDay,week,dishes,lunchWeek,estimateCounts,lineEstimates,formatPortions:fmt,mount,refresh,populateDate};
 });
