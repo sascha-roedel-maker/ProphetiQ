@@ -95,3 +95,7 @@ html[data-theme] body .demo-pill.live:before{background:var(--qp-accent)!importa
 html[data-theme] body .brand-logo{filter:grayscale(1) sepia(.8) hue-rotate(35deg) saturate(1.7)!important}
 html[data-theme] body .field input,html[data-theme] body .field textarea,html[data-theme] body .field select,html[data-theme] body .search input,html[data-theme] body .manual-history{background:var(--qp-card)!important;border-color:var(--qp-line)!important;color:var(--qp-text)!important}
 html[data-theme] body .import-zone,html[data-theme] body .source-note{background:var(--qp-soft)!important;color:var(--qp-muted)!important;border-color:var(--qp-line)!important}
+/* Override the legacy dark-mode gradients and make headings readable in both themes. */
+html[data-theme],html[data-theme] body{background:var(--qp-bg)!important;color:var(--qp-text)!important}
+html[data-theme] body .qp-title{color:var(--qp-text)!important}
+html[data-theme] body .qp-field input::placeholder{color:var(--qp-muted)!important;opacity:.8}
