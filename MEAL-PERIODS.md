@@ -7,3 +7,7 @@
 - Tests: `node tests/meal-periods.cjs`; Browser: `npm install --no-save --ignore-scripts playwright@1.62.1`, `npx playwright install chromium`, `node tests/browser.cjs`.
 
 - Angezeigte Durchschnittsportionen sind kaufmännisch auf ganze Essen gerundet; intern bleibt die Berechnung ungerundet.
+
+## 12.3 – Produktlinien-Prognose
+- Angezeigte Prognose je Hauptlinie bzw. Früh-Standort: arithmetischer Mittelwert der vor dem Prognosedatum erfassten gleichen Wochentage; wenn keine vorliegen, aller zuvor erfassten Tage der Linie/des Standorts. 0 ist eine Beobachtung, fehlende Werte nicht. Keine fiktive Verteilung unklassifizierter Gesamtzahlen. Demo-Linien dürfen aus Demo-Gerichten abgeleitet werden. Die Auswahl des Tages ist unabhängig von der Erfassung.
+- Verkaufshistorie und Datenpflege bleiben erreichbar; alte Trendauswertung, KI und automatische Produktionsplanung sind in der normalen Oberfläche ausgeblendet. Daten werden nicht entfernt.
