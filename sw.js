@@ -1,5 +1,5 @@
-const CACHE='qulora-v12-1-floresq-light-2';
-const CORE=['./manifest.webmanifest','./icon-192.png','./icon-512.png','./web-ranking-data.json','./meal-periods.js','./meal-periods.css'];
+const CACHE='qulora-v12-1-1-versioned-assets';
+const CORE=['./manifest.webmanifest','./icon-192.png','./icon-512.png','./web-ranking-data.json','./meal-periods.js?v=12.1.1','./meal-periods.css?v=12.1.1'];
 
 self.addEventListener('install',event=>{
   event.waitUntil(
