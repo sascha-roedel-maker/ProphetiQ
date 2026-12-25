@@ -94,7 +94,7 @@
   const state=adapter.state(),host=el('qpLunchHistory');
   const card=section('Ø Essenszahl je Wochentag');
   card.append(node('p',state.demo?'Beispieldaten · keine echten Betriebszahlen.':'Dokumentierte Hauptproduktlinien · bisheriger Betrieb','qp-muted'));
-  const historical=lunchWeek(state.history);
+  const historical=state.demo?week((state.history||[]).filter(h=>Number.isSafeInteger(h.total)&&h.total>=0).map(h=>({date:h.date,sold:h.total}))):lunchWeek(state.history);
   card.append(weekView(historical));
   const result=adapter.lunchObservations().filter(x=>!isMorning(x)&&!isSupplement(x.line)&&x.mealPeriod!=='dessert'&&x.sold!==null&&x.sold!==undefined&&x.sold!=='').map(x=>({...x,sold:Number(x.sold)}));
   card.append(node('h4','Ø Verkäufe je Gericht'),dishView(dishes(result,el('qpLunchQuery').value)));
@@ -102,7 +102,7 @@
   host.replaceChildren(card);
  }
  function populateDate(){
-  const d=el('qpDate').value;const data=currentRows();
+  if(!mounted)return;const d=el('qpDate').value;const data=currentRows();
   for(const site of SITES){const hit=data.find(r=>r.date===d&&r.site===site.id);el('qpName'+site.id).value=hit?.name||'';el('qpSold'+site.id).value=hit?String(hit.sold):''}
   el('qpMorningStatus').textContent='';
  }

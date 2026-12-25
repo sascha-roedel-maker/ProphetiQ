@@ -1,5 +1,5 @@
-const CACHE='qulora-v11-3-3-13-source-of-truth';
-const CORE=['./manifest.webmanifest','./icon-192.png','./icon-512.png','./web-ranking-data.json'];
+const CACHE='qulora-v12-meal-periods';
+const CORE=['./manifest.webmanifest','./icon-192.png','./icon-512.png','./web-ranking-data.json','./meal-periods.js','./meal-periods.css'];
 
 self.addEventListener('install',event=>{
   event.waitUntil(
@@ -59,6 +59,11 @@ self.addEventListener('fetch',event=>{
   }
 
   event.respondWith(
-    caches.match(event.request).then(hit=>hit||fetch(event.request))
+    caches.match(event.request).then(hit=>hit||fetch(event.request).then(async response=>{
+      if(response.ok&&/\/meal-periods\.(?:js|css)$/.test(url.pathname)){
+        try{const c=await caches.open(CACHE);await c.put(event.request,response.clone())}catch(e){}
+      }
+      return response;
+    }))
   );
 });
