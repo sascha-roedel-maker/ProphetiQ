@@ -65,7 +65,21 @@
  function node(tag,txt,cls){const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n}
  const fmt=x=>x===null?'—':Number(x).toLocaleString('de-DE',{maximumFractionDigits:1});
  function section(title){const n=node('section',undefined,'card qp-card');n.append(node('h3',title));return n}
- function weekView(items){const box=node('div',undefined,'qp-week');for(const r of items){const d=node('div',undefined,'qp-day');d.append(node('span',r.label),node('b',fmt(r.avg)),node('small',r.n===1?'1 Tag':r.n?r.n+' Tage':'Keine Daten'));box.append(d)}return box}
+ function weekView(items){
+  const box=node('div',undefined,'qp-week'),max=Math.max(1,...items.map(x=>x.avg??0));
+  for(const r of items){
+   const d=node('div',undefined,'qp-day'),track=node('div',undefined,'qp-bar-track'),bar=node('div',undefined,'qp-bar'+(r.avg===null?' empty':''));
+   bar.style.setProperty('--bar-height',r.avg===null?'0%':Math.max(3,r.avg/max*100)+'%');
+   track.setAttribute('aria-hidden','true');track.append(bar);
+   d.append(node('b',fmt(r.avg)),track,node('span',r.label),node('small',r.n===1?'1 Tag':r.n?r.n+' Tage':'Keine Daten'));box.append(d);
+  }return box;
+ }
+ function metricView(items,unit='Portionen'){
+  const n=items.reduce((a,x)=>a+x.n,0),mean=n?items.reduce((a,x)=>a+(x.avg??0)*x.n,0)/n:null;
+  const wrap=node('div',undefined,'qp-metric'),value=node('div',undefined,'qp-metric-value'),detail=node('div',undefined,'qp-metric-detail');
+  value.append(node('b',fmt(mean)),node('span',unit));detail.append(node('span','Ø pro erfasstem Tag'),node('small',n===1?'1 erfasster Tag':n?n+' erfasste Tage':'Noch keine Daten'));
+  wrap.append(value,detail);return wrap;
+ }
  function dishView(items,limit=Infinity){
   const box=node('div',undefined,'qp-dishes');if(!items.length){box.append(node('p','Keine erfassten Verkäufe für dieses Gericht.','qp-muted'));return box}
   for(const s of items.slice(0,limit)){const r=node('div',undefined,'qp-dish'),left=node('div');left.append(node('b',s.name),node('small',s.n+(s.n===1?' Einsatz':' Einsätze')+' · zuletzt '+s.last+(s.min!==s.max?' · '+s.min+'–'+s.max:'')));const right=node('div',undefined,'qp-number');right.append(node('b',fmt(s.avg)),node('small','Ø verkauft'));r.append(left,right);box.append(r)}return box
@@ -85,21 +99,20 @@
   const data=currentRows(),query=el('qpMorningQuery').value;
   for(const site of SITES){
    const list=data.filter(x=>x.site===site.id),host=el('qpSite'+site.id),latest=list[list.length-1];
-   const card=section(site.name);card.append(node('p','Ø verkaufte Portionen je Wochentag','qp-muted'),weekView(week(list)),node('h4','Ø Verkäufe je Gericht'),dishView(dishes(list,query)));
+   const card=section(site.name),stats=week(list);card.classList.add('qp-hero-card');card.append(metricView(stats),node('h4','Ø Verkäufe je Wochentag'),weekView(stats),node('h4','Ø Verkäufe je Gericht'),dishView(dishes(list,query)));
    if(latest)card.append(node('small','Letzte Erfassung: '+adapter.formatDate(latest.date)+' · '+latest.name+' · '+latest.sold+' Portionen','qp-muted'));
    host.replaceChildren(card);
   }
  }
  function renderLunch(){
-  const state=adapter.state(),host=el('qpLunchHistory');
-  const card=section('Ø Essenszahl je Wochentag');
-  card.append(node('p',state.demo?'Beispieldaten · keine echten Betriebszahlen.':'Dokumentierte Hauptproduktlinien · bisheriger Betrieb','qp-muted'));
+  const state=adapter.state(),host=el('qpLunchWeek'),listHost=el('qpLunchDishList');
+  const card=section('Essenszahlen');card.classList.add('qp-hero-card');
   const historical=state.demo?week((state.history||[]).filter(h=>Number.isSafeInteger(h.total)&&h.total>=0).map(h=>({date:h.date,sold:h.total}))):lunchWeek(state.history);
-  card.append(weekView(historical));
-  const result=adapter.lunchObservations().filter(x=>!isMorning(x)&&!isSupplement(x.line)&&x.mealPeriod!=='dessert'&&x.sold!==null&&x.sold!==undefined&&x.sold!=='').map(x=>({...x,sold:Number(x.sold)}));
-  card.append(node('h4','Ø Verkäufe je Gericht'),dishView(dishes(result,el('qpLunchQuery').value)));
-  if(!state.demo)card.append(node('small','Hier zählen nur Fastfood, Grünwerk und Crossover. Unzugeordnete Gesamtzahlen bleiben außen vor; die bisherige Prognose nutzt weiterhin ihre ursprüngliche Datenbasis.','qp-muted'));
+  card.append(metricView(historical,'Essen'),node('h4','Ø Essenszahl je Wochentag'),weekView(historical));
+  const note=node('details',undefined,'qp-data-note'),summary=node('summary',state.demo?'Beispieldaten · keine echten Betriebszahlen':'Datenbasis');note.append(summary,node('p',state.demo?'Die Werte dienen zur Illustration der Funktionen.':'Hier zählen nur Fastfood, Grünwerk und Crossover. Unzugeordnete Gesamtzahlen bleiben außen vor; die bisherige Prognose nutzt weiterhin ihre ursprüngliche Datenbasis.'));card.append(note);
   host.replaceChildren(card);
+  const result=adapter.lunchObservations().filter(x=>!isMorning(x)&&!isSupplement(x.line)&&x.mealPeriod!=='dessert'&&x.sold!==null&&x.sold!==undefined&&x.sold!=='').map(x=>({...x,sold:Number(x.sold)}));
+  listHost.replaceChildren(dishView(dishes(result,el('qpLunchQuery').value)));
  }
  function populateDate(){
   if(!mounted)return;const d=el('qpDate').value;const data=currentRows();
