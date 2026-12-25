@@ -65,8 +65,8 @@
  function node(tag,txt,cls){const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n}
  const fmt=x=>x===null?'—':Number(x).toLocaleString('de-DE',{maximumFractionDigits:1});
  function section(title){const n=node('section',undefined,'card qp-card');n.append(node('h3',title));return n}
- function weekView(items){
-  const box=node('div',undefined,'qp-week'),max=Math.max(1,...items.map(x=>x.avg??0));
+ function weekView(items,sharedMax=0){
+  const box=node('div',undefined,'qp-week'),max=Math.max(1,sharedMax,...items.map(x=>x.avg??0));
   for(const r of items){
    const d=node('div',undefined,'qp-day'),track=node('div',undefined,'qp-bar-track'),bar=node('div',undefined,'qp-bar'+(r.avg===null?' empty':''));
    bar.style.setProperty('--bar-height',r.avg===null?'0%':Math.max(3,r.avg/max*100)+'%');
@@ -96,10 +96,10 @@
  }
  function currentRows(){return rows(adapter.state().morningSpecials)}
  function renderBreakfast(){
-  const data=currentRows(),query=el('qpMorningQuery').value;
+  const data=currentRows(),query=el('qpMorningQuery').value,sharedMax=Math.max(1,...SITES.flatMap(site=>week(data.filter(x=>x.site===site.id)).map(x=>x.avg??0)));
   for(const site of SITES){
    const list=data.filter(x=>x.site===site.id),host=el('qpSite'+site.id),latest=list[list.length-1];
-   const card=section(site.name),stats=week(list);card.classList.add('qp-hero-card');card.append(metricView(stats),node('h4','Ø Verkäufe je Wochentag'),weekView(stats),node('h4','Ø Verkäufe je Gericht'),dishView(dishes(list,query)));
+   const card=section(site.name),stats=week(list);card.classList.add('qp-hero-card');card.append(metricView(stats),node('h4','Ø Verkäufe je Wochentag'),weekView(stats,sharedMax),node('h4','Ø Verkäufe je Gericht'),dishView(dishes(list,query)));
    if(latest)card.append(node('small','Letzte Erfassung: '+adapter.formatDate(latest.date)+' · '+latest.name+' · '+latest.sold+' Portionen','qp-muted'));
    host.replaceChildren(card);
   }

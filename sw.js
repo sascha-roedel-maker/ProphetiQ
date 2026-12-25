@@ -1,4 +1,4 @@
-const CACHE='qulora-v12-1-floresq-light';
+const CACHE='qulora-v12-1-floresq-light-2';
 const CORE=['./manifest.webmanifest','./icon-192.png','./icon-512.png','./web-ranking-data.json','./meal-periods.js','./meal-periods.css'];
 
 self.addEventListener('install',event=>{

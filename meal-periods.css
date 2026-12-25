@@ -195,3 +195,6 @@ html[data-theme] body #forecastCard .quick-action b,html[data-theme] body #forec
  .qp-site-grid label{font-size:11px!important}
  .qp-day>small{font-size:9px!important}
 }
+.qp-lunch-action{justify-content:flex-end!important;padding:0 0 1px}
+.qp-lunch-action .btn{flex:0 1 auto!important;min-width:215px;padding:12px 19px!important}
+@media(max-width:720px){.qp-lunch-action .btn{flex:1 1 100%!important}}
