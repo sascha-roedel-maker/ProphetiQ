@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0B0F23">
+  <meta name="theme-color" content="#f3f6ef">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="description" content="QULORA – Predictive Culinary Intelligence. Nachfrage prognostizieren, Gerichte planen und Produktion optimieren.">
@@ -796,13 +796,14 @@ html[data-theme="dark"] .source-note b,html[data-theme="dark"] .day b,html[data-
 .forecast-next-step>div{display:grid;gap:4px}.forecast-next-step b{font-size:14px}.forecast-next-step small{color:var(--muted);font-size:12px;line-height:1.4}
 @media(max-width:520px){.forecast-next-step{align-items:stretch;flex-direction:column}.forecast-next-step .btn{width:100%}}
 </style>
+<link rel="stylesheet" href="meal-periods.css">
 </head>
 <body>
 <div class="app">
   <header class="topbar">
     <div class="brand">
       <img class="brand-logo" src="data:image/webp;base64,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" alt="QULORA Future Plate Logo">
-      <div><div class="brand-name"><b>Q</b>ULORA</div><div class="claim">Predictive Culinary Intelligence</div></div>
+      <div><div class="brand-name"><b>Q</b>ULORA</div><div class="claim">Verkaufszahlen & Speiseplanung</div></div>
     </div>
     <div class="top-actions">
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Darstellung wechseln"><span class="theme-icon" aria-hidden="true">☾</span><span id="themeLabel">Dark</span></button>
@@ -811,12 +812,14 @@ html[data-theme="dark"] .source-note b,html[data-theme="dark"] .day b,html[data-
   </header>
 
   <main>
-    <section class="page active" id="forecastPage">
+    <section class="page active" id="forecastPage"><h1 class="qp-title">Verkaufsübersicht</h1><div class="qp-tabs" role="group" aria-label="Mahlzeit auswählen">
+<button id="qpForecastmorning" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18M5 15h14M7 15a5 5 0 0 1 10 0M12 3v3M4 8l2 2M20 8l-2 2"/></svg>Früh</button>
+<button id="qpForecastlunch" type="button" class="selected" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M5 18a7 7 0 0 1 14 0M12 8V5M10 5h4"/></svg>Mittag</button></div><div id="qpLunchForecast" class="qp-panel"><label class="qp-field qp-search">Gericht suchen<input id="qpLunchQuery" type="search" placeholder="z. B. Currywurst"></label><div id="qpLunchHistory"></div><div class="qp-actions"><button type="button" class="btn primary" onclick="document.getElementById('openDailyLinesBtn').click()">Mittag · Tageswerte erfassen</button></div><details class="qp-more"><summary>Prognose & weitere Planung<small>Bisherige Prognosefunktionen öffnen</small></summary>
       <section class="forecast-cockpit" id="forecastCard">
         <div class="cockpit-orbit orbit-a"></div><div class="cockpit-orbit orbit-b"></div>
         <div class="cockpit-head">
           <div>
-            <div class="eyebrow">QULORA · MORGEN</div>
+            <div class="eyebrow">QULORA · MITTAGSPROGNOSE</div>
             <div class="cockpit-date" id="forecastDateLabel">Erwartete Essenszahl</div>
           </div>
           <div class="signal-pill"><i></i><span>Forecast aktiv</span></div>
@@ -864,9 +867,15 @@ html[data-theme="dark"] .source-note b,html[data-theme="dark"] .day b,html[data-
           <section class="stack" id="alerts"></section>
         </div>
       </details>
+</details></div><div id="qpMorningForecast" class="qp-panel" hidden>
+<section class="card qp-card"><h3>Früh · Tageswerte erfassen</h3><form id="qpMorningForm"><label class="qp-field">Datum<input type="date" id="qpDate" required></label><div class="qp-site-grid"><fieldset><legend>Schwabach</legend><label class="qp-field">Speisenbezeichnung<input type="text" id="qpNameschwabach" placeholder="z. B. Currywurst" maxlength="180"></label><label class="qp-field">Verkaufte Portionen<input type="number" id="qpSoldschwabach" placeholder="Anzahl" min="0" max="100000" step="1" inputmode="numeric"></label></fieldset><fieldset><legend>Roth</legend><label class="qp-field">Speisenbezeichnung<input type="text" id="qpNameroth" placeholder="z. B. Currywurst" maxlength="180"></label><label class="qp-field">Verkaufte Portionen<input type="number" id="qpSoldroth" placeholder="Anzahl" min="0" max="100000" step="1" inputmode="numeric"></label></fieldset></div><div class="qp-actions"><button type="submit" class="btn primary">Tageswerte speichern</button></div><div id="qpMorningStatus" role="status" aria-live="polite"></div></form></section>
+<label class="qp-field qp-search">Gericht suchen<input id="qpMorningQuery" type="search" placeholder="z. B. Currywurst"></label>
+<div class="qp-summary-grid"><div id="qpSiteschwabach"></div><div id="qpSiteroth"></div></div></div>
     </section>
 
-    <section class="page" id="menuPage">
+    <section class="page" id="menuPage"><h1 class="qp-title">Speiseplan</h1><div class="qp-tabs" role="group" aria-label="Mahlzeit auswählen">
+<button id="qpMenumorning" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18M5 15h14M7 15a5 5 0 0 1 10 0M12 3v3M4 8l2 2M20 8l-2 2"/></svg>Früh</button>
+<button id="qpMenulunch" type="button" class="selected" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M5 18a7 7 0 0 1 14 0M12 8V5M10 5h4"/></svg>Mittag</button></div><div id="qpLunchMenu">
       <div class="head trend-page-head"><div class="k">SPEISEPLAN · PROGNOSE</div><h2>Speiseplan einlesen. Produktionsmenge sehen.</h2><p>QULORA verteilt die erwartete Essenszahl auf die angebotenen Gerichte und zeigt die Planmenge je Gericht.</p></div>
 
       <section class="trend-hero">
@@ -940,7 +949,7 @@ Crossover: Chicken Teriyaki Bowl"></textarea><div class="hint"><b>PDF-Upload:</b
 
       <section class="network-card">
         <div class="network-orb">Q</div><div><span>QULORA NETWORK · ZUKUNFT</span><h3>Verkaufsschlager aus vergleichbaren Kantinen.</h3><p>Sobald echte, freiwillig anonymisierte QULORA-Standortdaten vorhanden sind, kann hier ein Benchmark nach Betriebstyp und Größenklasse entstehen. Bis dahin zeigt QULORA bewusst keine erfundenen Netzwerkwerte.</p></div><div class="network-state">noch nicht aktiv</div>
-      </section>
+      </section></div><div id="qpMorningMenu" class="qp-panel" hidden><section class="card qp-card"><h3>Früh · Speiseplan</h3><label class="qp-field">Datum<input type="date" id="qpMenuDate"></label><p class="qp-muted">Frühstücksspezialitäten aus dem hinterlegten Speiseplan – mit separater Verkaufshistorie.</p><div class="qp-actions"><button type="button" class="btn light" onclick="document.getElementById('chooseMenuFile').click()">PDF hochladen</button></div></section><div id="qpMorningMenus" class="qp-panel"></div></div>
     </section>
 
     <section class="page" id="dishesPage">
@@ -1043,7 +1052,7 @@ Crossover: Chicken Teriyaki Bowl"></textarea><div class="hint"><b>PDF-Upload:</b
 </div>
 
 <nav class="nav" aria-label="Hauptnavigation">
-  <button class="active" data-page="forecastPage" aria-label="Forecast"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 18V11M10 18V6M16 18v-4M3 20h18"/></svg></span><span>Forecast</span></button>
+  <button class="active" data-page="forecastPage" aria-label="Übersicht"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 18V11M10 18V6M16 18v-4M3 20h18"/></svg></span><span>Übersicht</span></button>
   <button data-page="menuPage" aria-label="Speiseplan"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M7.5 11h3M13.5 11h3M7.5 15h3M13.5 15h3"/></svg></span><span>Speiseplan</span></button>
   <button data-page="dishesPage" aria-label="Gerichte"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 17h16M6 17a6 6 0 0 1 12 0M12 8v2M3 20h18"/></svg></span><span>Gerichte</span></button>
   <button data-page="dataPage" aria-label="Daten"><span class="nav-icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span><span>Daten</span></button>
@@ -1064,6 +1073,7 @@ Crossover: Chicken Teriyaki Bowl"></textarea><div class="hint"><b>PDF-Upload:</b
 <dialog id="insightDialog" class="insight-dialog"><div class="insight-sheet"><div class="insight-head"><div><div class="insight-kicker" id="insightKicker">QULORA INSIGHT</div><h3 id="insightTitle">Details</h3></div><button class="insight-close" id="closeInsight" type="button" aria-label="Schließen">×</button></div><div class="insight-body" id="insightBody"></div><div class="insight-actions" id="insightActions"></div></div></dialog>
 <div class="world-toast" id="worldToast" role="status" aria-live="polite"></div>
 
+<script src="meal-periods.js"></script>
 <script>
 /* QULORA · Forecast-Fokus · historische Prognoselogik erhalten */
 (function(){
@@ -1078,7 +1088,7 @@ function applyTheme(theme,{persist=true}={}){
   if(document.body)document.body.setAttribute('data-theme',next);
   if(persist){try{localStorage.setItem('qulora_theme',next)}catch(e){}}
   const meta=document.querySelector('meta[name="theme-color"]');
-  if(meta)meta.setAttribute('content',next==='dark'?'#12182C':'#E8EDF6');
+  if(meta)meta.setAttribute('content',next==='dark'?'#151d13':'#f3f6ef');
   const btn=$('themeToggle'),label=$('themeLabel');
   if(btn){
     const icon=btn.querySelector('.theme-icon');
@@ -1219,7 +1229,7 @@ function canonicalProductLine(name){
  if(/^gast\s*6[,.]50\s*€?$/.test(low))return 'Gast 6,50 €';
  return raw;
 }
-function productLineKind(name){return /dessert|salat|gast|kaffee|frühstück|snack|zwischenverpflegung/i.test(String(name))?'Zusatz':'Hauptlinie'}
+function productLineKind(name){return (window.QULORA_PERIODS?.isMorning(name)||/dessert|salat|gast|kaffee|frühstück|snack|zwischenverpflegung/i.test(String(name)))?'Zusatz':'Hauptlinie'}
 function productLineNames(){
  const names=new Set();
  for(const h of state.history||[])for(const n of Object.keys(h.productLines||{}))if(n)names.add(n);
@@ -1649,7 +1659,7 @@ function uploadDishCatalogRows(){
 function derivedMenuDishObservations(){
  const groups=new Map();
  for(const item of validUploadDishItems()){
-  const key=`${item.date}|${item.line}`;if(!groups.has(key))groups.set(key,new Map());
+  if(window.QULORA_PERIODS?.isMorning(item)||item.mealPeriod==='dessert')continue;const key=`${item.date}|${item.line}`;if(!groups.has(key))groups.set(key,new Map());
   groups.get(key).set(canonicalDishKey(item.name),item);
  }
  const out=[];
@@ -1659,7 +1669,7 @@ function derivedMenuDishObservations(){
   const [date,...rest]=groupKey.split('|'),line=rest.join('|'),h=(state.history||[]).find(x=>x.date===date),qty=h?resolveDailyLineSales(h,line):null;
   if(!h||qty===null)continue;
   const item=[...dishes.values()][0];
-  out.push({date,total:Number(h.total)||0,name:item.name,line,sold:Math.max(0,Math.round(Number(qty)||0)),soldOut:false,source:'derived-menu-month'});
+  out.push({date,total:Number(h.total)||0,name:item.name,line,mealPeriod:item.mealPeriod,sold:Math.max(0,Math.round(Number(qty)||0)),soldOut:false,source:'derived-menu-month'});
  }
  return out;
 }
@@ -1667,14 +1677,14 @@ function dishObservations(){
  const out=[],seen=new Set();
  for(const h of state.history||[]){
   for(const d of h.dishes||[]){
-   if(!d?.name)continue;const line=canonicalProductLine(d.line||classifyLine(d.name)),key=`${h.date}|${line}|${canonicalDishKey(d.name)}`;
+   if(!d?.name||window.QULORA_PERIODS?.isMorning(d)||d.mealPeriod==='dessert')continue;const line=canonicalProductLine(d.line||classifyLine(d.name)),key=`${h.date}|${line}|${canonicalDishKey(d.name)}`;
    if(seen.has(key))continue;seen.add(key);out.push({date:h.date,total:Number(h.total)||0,...d,line});
   }
  }
  // Zweite Quelle der Wahrheit: aus PDF + Tages-/Linienwert jederzeit neu ableiten.
  // So bleiben echte Top-Scorer auch sichtbar, selbst wenn ein alter persistierter h.dishes-Eintrag fehlt.
  for(const d of derivedMenuDishObservations()){
-  const key=`${d.date}|${d.line}|${canonicalDishKey(d.name)}`;if(seen.has(key))continue;seen.add(key);out.push(d);
+  if(window.QULORA_PERIODS?.isMorning(d)||d.mealPeriod==='dessert')continue;const key=`${d.date}|${d.line}|${canonicalDishKey(d.name)}`;if(seen.has(key))continue;seen.add(key);out.push(d);
  }
  return out;
 }
@@ -1791,7 +1801,7 @@ function renderForecast(){
  $('drivers').innerHTML=f.drivers.map((x,i)=>`<div class="driver tap-card has-door" data-insight="driver" data-index="${i}" tabindex="0" role="button"><div class="ico">${x.icon}</div><div><b>${x.title}</b><small>${x.text}</small></div><div class="impact ${x.cls}">${x.impact}</div></div>`).join('');
  renderProductLineForecast(d,f.pred);
  const week=businessDates(7);$('weekForecast').innerHTML=week.map(x=>{const q=forecastTotal(x),extra=registeredGuestsFor(x),warn=q.conf<68||q.pred>mean(recentHistory(20).map(h=>h.total))*1.08;return`<div class="day tap-card has-door ${warn?'warn':''} ${q.conf<62?'lowconf':''}" data-insight="day" data-date="${iso(x)}" tabindex="0" role="button">${warn?'<i class="dot"></i>':''}<strong>${x.toLocaleDateString('de-DE',{weekday:'short'}).replace('.','')}</strong><b>${q.pred}</b><small>${extra?`+${extra.count} Gäste · `:''}${q.menuCount?`🍽 ${q.menuCount} · `:''}${q.conf} %</small></div>`}).join('');
- renderAlerts();renderCalendar();renderDemoPill();
+ renderAlerts();renderCalendar();renderDemoPill();window.QULORA_PERIODS?.refresh();
 }
 function renderAlerts(){const avg=mean(recentHistory(20).map(h=>Number(h.total)))||40;let alerts=[];for(const d of businessDates(7)){const f=forecastTotal(d);if(f.conf<65)alerts.push({type:'warning',icon:'?',title:`${shortDate(d)} · geringe Sicherheit`,text:`Nur ${f.conf} % Prognosesicherheit. Prüfe Ereignisse, Schichtänderungen oder fehlende Daten.`});if(f.pred>avg*1.1)alerts.push({type:'danger',icon:'↑',title:`${shortDate(d)} · ungewöhnlich hohe Nachfrage`,text:`${f.pred} Essen erwartet – rund ${Math.round((f.pred/avg-1)*100)} % über dem jüngsten Niveau.`});if(eventFor(d).length)alerts.push({type:'warning',icon:'⚡',title:`${shortDate(d)} · Ereignis hinterlegt`,text:eventFor(d).map(e=>`${e.name} (${e.impactPct>=0?'+':''}${e.impactPct} %)`).join(', ')})}if(!menuForDate(currentForecastDate()).length)alerts.unshift({type:'warning',icon:'🍽',title:'Speiseplan fehlt',text:'Die Gesamtprognose funktioniert, aber Menüeffekt und Gerichtsmengen werden erst mit Speiseplan genauer.'});$('alerts').innerHTML=alerts.slice(0,5).map(a=>`<div class="alert ${a.type}"><i>${a.icon}</i><div><b>${a.title}</b><p>${a.text}</p></div></div>`).join('')||'<div class="alert"><i>✓</i><div><b>Keine kritischen Signale</b><p>Die kommenden Tage liegen im gewohnten Korridor.</p></div></div>'}
 function renderCalendar(){const el=$('forecastCalendar');if(!el)return;const vals=recentHistory(30).map(h=>Number(h.total)),avg=mean(vals)||40;el.innerHTML=businessDates(20).map(d=>{const f=forecastTotal(d),extra=registeredGuestsFor(d);let c=f.pred>avg*1.07?'high':f.pred<avg*.93?'low':'';if(f.conf<63)c+=' risk';return`<div class="cal tap-card has-door ${c}" data-insight="day" data-date="${iso(d)}" tabindex="0"><span>${d.toLocaleDateString('de-DE',{weekday:'short'})} · ${shortDate(d)}</span><b>${f.pred}</b><small>${extra?`+${extra.count} Zusatzgäste · `:''}${f.conf}% sicher</small></div>`}).join('')}
@@ -1987,7 +1997,7 @@ function renderMenu(){
  const uploaded=uploadedMenuItemsForDate(d).length>0;
  const head=`<div class="future-analysis-date"><div><b>${uploaded?'Zukünftiger Speiseplan':'Aktiver Speiseplan'} · ${deDate(d)}</b><span>${dist.length} Mittagspositionen${morning.length?` · ${morning.length} Frühstücksspezial`:''}</span></div><span>${uploaded?'PDF erkannt':'manuell'}</span></div>`;
  const morningHtml=morning.length?`<div class="morning-menu-block"><div>FRÜHSTÜCKSSPEZIAL · MORGENS / ZWISCHENVERPFLEGUNG</div>${morning.map(x=>`<div class="morning-menu-item"><b>${escHtml(x.name)}</b><small>eigene Kategorie · bewusst nicht in der Mittags-Gesamtprognose enthalten</small></div>`).join('')}</div>`:'';
- $('menuPrediction').innerHTML=head+dist.map(x=>`<div class="menu-item tap-card has-door" data-insight="menuitem" data-name="${encodeURIComponent(x.name)}" data-line="${encodeURIComponent(x.line)}" tabindex="0" role="button"><div><div class="line">${x.line}</div><b>${x.name}</b><small>${Math.round(x.share*100)} % erwartete Auswahl · ${x.r.direct} direkte Einsätze · ${x.r.direct<4?`zusätzlich ${x.r.similar} ähnliche Einsätze`:'direkte Datenbasis ausreichend'}</small></div><div class="portion"><b>${x.prod}</b><span>Planmenge</span><small>${x.expected} erwartet${x.prod>x.expected?` · +${x.prod-x.expected} Ausverkaufs-Puffer`:``}</small></div></div>`).join('')+morningHtml;
+ $('menuPrediction').innerHTML=head+dist.map(x=>`<div class="menu-item tap-card has-door" data-insight="menuitem" data-name="${encodeURIComponent(x.name)}" data-line="${encodeURIComponent(x.line)}" tabindex="0" role="button"><div><div class="line">${x.line}</div><b>${x.name}</b><small>${Math.round(x.share*100)} % erwartete Auswahl · ${x.r.direct} direkte Einsätze · ${x.r.direct<4?`zusätzlich ${x.r.similar} ähnliche Einsätze`:'direkte Datenbasis ausreichend'}</small></div><div class="portion"><b>${x.prod}</b><span>Planmenge</span><small>${x.expected} erwartet${x.prod>x.expected?` · +${x.prod-x.expected} Ausverkaufs-Puffer`:``}</small></div></div>`).join('');
  $('menuStatus').className='statusline ok';$('menuStatus').textContent=`${deDate(d)} analysiert · ${dist.length} Mittagsgerichte${morning.length?` + ${morning.length} Frühstücksspezial`:''} · Gesamtprognose ${f.pred} Essen · ${uploaded?'automatisch aus gespeichertem Zukunftsplan':'aktiver Plan'}.`;
  fillWhatIf();renderForecast();
 }
@@ -2428,7 +2438,7 @@ function reconcileMenuSalesData(){
    const eligibleUpload=upload.type!=='pdf'||upload.parserMode==='pdf-table-v3';
    if(!eligibleUpload){upload.salesPending=upload.items.length;continue}
    for(const item of upload.items){
-     item.salesMatch=null;if(!item?.name)continue;
+     item.salesMatch=null;if(!item?.name||window.QULORA_PERIODS?.isMorning(item)||item.mealPeriod==='dessert')continue;
      if(upload.type==='pdf'&&item.quality&&item.quality!=='strict-table')continue;
      const key=`${item.date||''}|${canonicalProductLine(item.line||'')}|${canonicalDishKey(item.name)}`;latest.set(key,{upload,item})
    }
@@ -2495,7 +2505,7 @@ async function readMenuFiles(files){
    $('chooseMenuFile').disabled=false;$('analyzeMenu').disabled=false;
  }
 }
-function renderAll(){renderForecast();renderMenu();renderDishes();renderLearning();renderDemoPill()}
+function renderAll(){renderForecast();renderMenu();renderDishes();renderLearning();renderDemoPill();window.QULORA_PERIODS?.populateDate()}
 function showPage(id){if(id!=='askPage')lastNonAskPage=id;document.body.classList.toggle('ask-mode',id==='askPage');$$('.page').forEach(p=>p.classList.toggle('active',p.id===id));$$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));const fab=$('askFab');if(fab){fab.classList.toggle('active',id==='askPage');fab.hidden=id==='askPage'}window.scrollTo({top:0,behavior:id==='askPage'?'auto':'smooth'});if(id==='dishesPage')renderDishes();if(id==='learnPage')renderLearning();if(id==='menuPage')renderMenu();if(id==='dataPage')renderDataProfile();if(id==='askPage'){renderAskThread();setTimeout(()=>{$('askInput')?.focus({preventScroll:true})},120)}}
 function initEvents(){
  $$('.nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));const askFab=$('askFab');if(askFab)askFab.onclick=()=>showPage('askPage');const askCloseBtn=$('askCloseBtn');if(askCloseBtn)askCloseBtn.onclick=()=>showPage(lastNonAskPage||'forecastPage');$('openDataBasis').onclick=()=>showPage('dataPage');$('chooseMetriqFiles').onclick=()=>$('metriqFiles').click();$('metriqFiles').onchange=e=>importMetriqFiles(e.target.files);$('clearMealHistory').onclick=clearOwnMealHistory;$('refreshForecast').onclick=renderForecast;$('openExtraGuests').onclick=()=>openExtraGuests(currentForecastDate());$('openDailyLinesBtn').onclick=()=>openDailyLines(new Date());$('openForecastCalendar').onclick=()=>{renderCalendar();const d=$('forecastCalendarDialog');if(d&&!d.open)d.showModal()};$('closeForecastCalendar').onclick=()=>$('forecastCalendarDialog').close();$('closeExtraGuests').onclick=()=>$('extraGuestsDialog').close();$('saveExtraGuests').onclick=saveExtraGuests;$('closeDailyLines').onclick=()=>$('dailyLinesDialog').close();$('dailyLinesDate').onchange=e=>{const d=parseDate(e.target.value);renderDailyLineInputs(d);const hit=state.history.find(h=>h.date===e.target.value&&h.productLines&&Object.keys(h.productLines).length);$('dailyLinesStatus').className=hit?'statusline ok':'statusline';$('dailyLinesStatus').textContent=hit?`Bereits gespeichert: ${Number(hit.total)||0} Essen · Änderungen können erneut gespeichert werden.`:'Noch keine Tageswerte für diesen Tag gespeichert.';};$('saveDailyLinesBtn').onclick=persistDailyLines;$('closeDayForecast').onclick=()=>$('dayForecastDialog').close();$('dayAddExtraGuests').onclick=()=>{const d=activeForecastDate||currentForecastDate();$('dayForecastDialog').close();openExtraGuests(d)};$('dayOpenDailyLines').onclick=()=>{const d=activeForecastDate||new Date();$('dayForecastDialog').close();openDailyLines(d)};$('closeRecipe').onclick=()=>$('recipeDialog').close();$('recipePortions').oninput=renderRecipe;$('addProductLineDefinition').onclick=addProductLineDefinition;$('saveSiteProfile').onclick=saveSiteProfile;$('averageMealCard').onclick=()=>setInsight('BETRIEBSPROFIL','Produktlinien-Verteilung',productLineProfileInsight());$('officePctInput').oninput=()=>{const v=clamp(Number($('officePctInput').value)||0,0,100);$('productionPctInput').value=100-v;updateGuestMixLabel()};$('productionPctInput').oninput=()=>{const v=clamp(Number($('productionPctInput').value)||0,0,100);$('officePctInput').value=100-v;updateGuestMixLabel()};
@@ -2519,6 +2529,7 @@ function bootQulora(){
 
    // Safari/PWA-Safe-Boot: beim Start nur den sichtbaren Forecast rendern.
    // Speiseplan/Gerichte/Daten werden erst gerendert, wenn der Nutzer den Reiter öffnet.
+   window.QULORA_PERIODS?.mount({state:()=>state,save,today:()=>iso(new Date()),nextDate:()=>iso(currentForecastDate()),formatDate:s=>deDate(parseDate(s)),morningMenu:s=>morningMenuForDate(s),lunchObservations:()=>dishObservations()});
    renderForecast();renderDemoPill();
    loadTrendFeed(false);loadWebRankingFeed(false);
 
