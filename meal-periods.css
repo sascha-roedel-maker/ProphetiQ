@@ -99,3 +99,102 @@ html[data-theme] body .import-zone,html[data-theme] body .source-note{background
 html[data-theme],html[data-theme] body{background:var(--qp-bg)!important;color:var(--qp-text)!important}
 html[data-theme] body .qp-title{color:var(--qp-text)!important}
 html[data-theme] body .qp-field input::placeholder{color:var(--qp-muted)!important;opacity:.8}
+
+/* QULORA 12.1 — FLORESQ Management Light: shared top-level visual system. */
+html[data-theme="light"],html:not([data-theme]){
+ --qp-bg:#f7faf6;--qp-card:#fff;--qp-text:#172019;--qp-muted:#69766d;--qp-line:#e2e9df;--qp-soft:#f0f7eb;
+ --qp-accent:#4b8025;--qp-active:#a0d653;--qp-active-text:#183317;
+ --qp-shadow:0 10px 28px rgba(44,68,46,.055);--qp-hero:#f4faef;--qp-bar:#98ce58;--qp-bar-soft:#eff5eb;--qp-hero-border:#dfead8;
+}
+html[data-theme="dark"]{
+ --qp-bg:#161e16;--qp-card:#202b21;--qp-text:#f2f7ef;--qp-muted:#b4c3b3;--qp-line:#344635;--qp-soft:#293b2a;
+ --qp-accent:#b9e583;--qp-active:#93c957;--qp-active-text:#182b14;--qp-shadow:0 10px 28px rgba(0,0,0,.2);--qp-hero:#253725;--qp-bar:#9bd45f;--qp-bar-soft:#354a36;--qp-hero-border:#405843;
+}
+html[data-theme="light"] body{background:radial-gradient(circle at 5% -8%,rgba(139,197,63,.075),transparent 30%),var(--qp-bg)!important}
+html[data-theme="dark"] body{background:var(--qp-bg)!important}
+html[data-theme] body .app{max-width:1100px!important;padding:20px 18px 98px!important}
+html[data-theme] body .app>main{width:100%!important;max-width:none!important;margin:0 auto!important}
+html[data-theme] body .topbar{border-radius:20px!important;padding:12px 15px!important;margin-bottom:18px!important;box-shadow:0 12px 34px rgba(44,68,46,.07)!important;top:8px!important}
+html[data-theme] body .brand-logo{display:none!important}
+html[data-theme] body .brand:before{content:"Q";flex:0 0 42px;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--qp-soft);color:var(--qp-accent);border:1px solid var(--qp-hero-border);font-size:29px;font-weight:900;letter-spacing:-1.5px}
+html[data-theme] body .brand-name{font-size:25px!important;font-weight:850!important;letter-spacing:-.7px!important}
+html[data-theme] body .brand-name b{color:var(--qp-accent)!important}
+html[data-theme] body .claim{font-size:12px!important;color:var(--qp-muted)!important}
+html[data-theme] body .demo-pill,html[data-theme] body .theme-toggle{border-radius:12px!important;box-shadow:none!important}
+html[data-theme] body .qp-title{font-size:28px!important;letter-spacing:-.85px!important;margin:4px 0 15px!important;color:var(--qp-text)!important}
+.qp-tabs{padding:5px!important;gap:7px!important;border-radius:15px!important;margin:0 0 14px!important;box-shadow:0 10px 26px rgba(44,68,46,.045)!important}
+.qp-tabs button{min-height:44px!important;border-radius:11px!important;font-size:14px!important;gap:8px!important}
+.qp-tabs button.selected{background:var(--qp-soft)!important;color:var(--qp-accent)!important;box-shadow:inset 0 0 0 1px var(--qp-hero-border)!important}
+html[data-theme] body .btn.primary{background:var(--qp-active)!important;color:var(--qp-active-text)!important;border-color:transparent!important;box-shadow:0 6px 18px rgba(88,139,47,.10)!important;border-radius:13px!important;font-weight:850!important;min-height:47px!important}
+html[data-theme] body #forecastCard .btn.primary{background:var(--qp-active)!important;color:var(--qp-active-text)!important}
+html[data-theme] body .qp-card{box-shadow:var(--qp-shadow)!important;border-radius:20px!important;padding:19px 20px!important;border-color:var(--qp-line)!important}
+html[data-theme] body .qp-hero-card{background:linear-gradient(145deg,var(--qp-card) 0%,var(--qp-hero) 100%)!important;border-color:var(--qp-hero-border)!important}
+.qp-lunch-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:13px;align-items:start}
+.qp-panel{gap:13px}
+.qp-card h3{margin:0 0 13px!important;font-size:20px!important;font-weight:850!important;letter-spacing:-.5px!important}
+.qp-card h4{margin:18px 0 10px!important;font-size:14px!important;font-weight:800!important}
+.qp-metric{display:flex;align-items:end;justify-content:space-between;gap:9px;min-width:0;margin:6px 0 8px;padding:8px 0 7px;border-bottom:1px solid var(--qp-line)}
+.qp-metric-value{display:flex;align-items:baseline;gap:6px;min-width:0}
+.qp-metric-value>b{font-size:clamp(39px,6.8vw,64px);line-height:1;font-weight:900;letter-spacing:-2.3px;color:var(--qp-accent);font-variant-numeric:tabular-nums}
+.qp-metric-value>span{font-size:15px;color:var(--qp-muted);font-weight:750}
+.qp-metric-detail{text-align:right;margin-bottom:5px;flex-shrink:0}
+.qp-metric-detail>span{display:block;color:var(--qp-text);font-size:11px;font-weight:800}
+.qp-metric-detail>small{display:block;margin-top:3px;font-size:10px;color:var(--qp-muted)}
+.qp-week{gap:7px!important;margin-top:9px!important}
+.qp-day{background:transparent!important;display:grid!important;grid-template-rows:auto 68px auto auto;gap:5px!important;padding:0 2px!important;text-align:center;border-radius:0!important;align-content:stretch!important;min-width:0}
+.qp-day>b{font-size:18px!important;color:var(--qp-text)!important;line-height:1.2;font-weight:850!important;font-variant-numeric:tabular-nums}
+.qp-day>span{font-size:12px!important;font-weight:800;color:var(--qp-text)!important}
+.qp-day>small{font-size:10px!important;color:var(--qp-muted)!important}
+.qp-bar-track{height:68px;display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid var(--qp-line);background:var(--qp-bar-soft);border-radius:8px 8px 3px 3px;overflow:hidden;padding:0 5px}
+.qp-bar{height:var(--bar-height);max-width:48px;width:100%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--qp-bar),var(--qp-active));min-height:2px}
+.qp-bar.empty{min-height:0;background:transparent}
+.qp-data-note{margin-top:15px;color:var(--qp-muted);font-size:11px;line-height:1.5}
+.qp-data-note summary{cursor:pointer;font-weight:750}
+.qp-data-note p{margin:7px 0 0}
+.qp-dish-card .qp-search{margin:0 0 8px}
+.qp-dishes{max-height:430px;overflow:auto;scrollbar-width:thin}
+.qp-dish{padding:11px 0!important;gap:10px!important}
+.qp-dish b{font-size:14px!important}
+.qp-number b{font-size:22px!important;color:var(--qp-accent)!important}
+.qp-dish small{color:var(--qp-muted)!important;font-size:11px!important}
+.qp-field{color:var(--qp-muted)!important;gap:5px!important;font-size:12px!important;font-weight:700!important}
+.qp-field input{min-height:43px!important;border-radius:11px!important;background:var(--qp-card)!important;padding:9px 11px!important;box-shadow:none!important}
+.qp-capture{padding:18px 20px!important}
+.qp-capture-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:4px}
+.qp-capture-head h3{margin:0!important}
+.qp-capture-head .qp-field{width:min(185px,42%);flex-shrink:0}
+.qp-site-grid{gap:10px!important;margin:11px 0!important}
+.qp-site-grid fieldset{background:var(--qp-card)!important;border:1px solid var(--qp-line)!important;padding:12px!important;border-radius:14px!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(78px,108px);gap:9px!important;align-items:end}
+.qp-site-grid legend{padding:0 4px!important;color:var(--qp-text)!important;font-size:14px!important}
+.qp-site-grid label{min-width:0!important}
+.qp-actions{gap:8px!important}
+.qp-actions .btn{flex:1}
+.qp-more{border-radius:16px!important;background:var(--qp-card)!important;padding:14px 16px!important}
+html[data-theme] body .nav{border-radius:24px!important;padding:7px!important;max-width:720px!important;box-shadow:0 14px 38px rgba(36,64,39,.10)!important}
+html[data-theme] body .nav button.active{background:var(--qp-soft)!important;color:var(--qp-accent)!important}
+html[data-theme] body #forecastCard{background:var(--qp-hero)!important;color:var(--qp-text)!important;border:1px solid var(--qp-hero-border)!important}
+html[data-theme] body #forecastCard .cockpit-date,html[data-theme] body #forecastCard .demand-label,html[data-theme] body #forecastCard .forecast-num span,html[data-theme] body #forecastCard .forecast-num em{color:var(--qp-text)!important;-webkit-text-fill-color:currentColor!important}
+html[data-theme] body #forecastCard .quick-action{background:var(--qp-card)!important;color:var(--qp-text)!important;border-color:var(--qp-line)!important}
+html[data-theme] body #forecastCard .quick-action b,html[data-theme] body #forecastCard .quick-action small{color:var(--qp-text)!important}
+@media(max-width:720px){
+ html[data-theme] body .app{padding:12px 13px 103px!important}
+ html[data-theme] body .qp-title{font-size:25px!important;margin-bottom:12px!important}
+ html[data-theme] body .topbar{padding:11px 12px!important;border-radius:17px!important;margin-bottom:15px!important}
+ html[data-theme] body .brand:before{width:36px;height:36px;flex-basis:36px;font-size:25px;border-radius:10px}
+ html[data-theme] body .brand-name{font-size:23px!important}
+ html[data-theme] body .qp-card{padding:16px!important;border-radius:18px!important}
+ .qp-lunch-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .qp-metric-value>b{font-size:48px}
+ .qp-bar-track{height:61px}
+ .qp-day{grid-template-rows:auto 61px auto auto}
+ .qp-site-grid{grid-template-columns:1fr!important}
+ .qp-capture-head{align-items:flex-start;flex-direction:column;gap:7px}
+ .qp-capture-head .qp-field{width:100%}
+ .qp-capture-head h3{margin:0!important}
+ .qp-site-grid fieldset{grid-template-columns:minmax(0,1fr) 91px}
+ .qp-site-grid label{font-size:11px!important}
+ .qp-day>small{font-size:9px!important}
+}
+.qp-lunch-action{justify-content:flex-end!important;padding:0 0 1px}
+.qp-lunch-action .btn{flex:0 1 auto!important;min-width:215px;padding:12px 19px!important}
+@media(max-width:720px){.qp-lunch-action .btn{flex:1 1 100%!important}}

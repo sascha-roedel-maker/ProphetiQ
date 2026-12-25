@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f3f6ef">
+  <meta name="theme-color" content="#f7faf6">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="description" content="QULORA – Predictive Culinary Intelligence. Nachfrage prognostizieren, Gerichte planen und Produktion optimieren.">
@@ -814,7 +814,7 @@ html[data-theme="dark"] .source-note b,html[data-theme="dark"] .day b,html[data-
   <main>
     <section class="page active" id="forecastPage"><h1 class="qp-title">Verkaufsübersicht</h1><div class="qp-tabs" role="group" aria-label="Mahlzeit auswählen">
 <button id="qpForecastmorning" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18M5 15h14M7 15a5 5 0 0 1 10 0M12 3v3M4 8l2 2M20 8l-2 2"/></svg>Früh</button>
-<button id="qpForecastlunch" type="button" class="selected" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M5 18a7 7 0 0 1 14 0M12 8V5M10 5h4"/></svg>Mittag</button></div><div id="qpLunchForecast" class="qp-panel"><label class="qp-field qp-search">Gericht suchen<input id="qpLunchQuery" type="search" placeholder="z. B. Currywurst"></label><div id="qpLunchHistory"></div><div class="qp-actions"><button type="button" class="btn primary" onclick="document.getElementById('openDailyLinesBtn').click()">Mittag · Tageswerte erfassen</button></div><details class="qp-more"><summary>Prognose & weitere Planung<small>Bisherige Prognosefunktionen öffnen</small></summary>
+<button id="qpForecastlunch" type="button" class="selected" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M5 18a7 7 0 0 1 14 0M12 8V5M10 5h4"/></svg>Mittag</button></div><div id="qpLunchForecast" class="qp-panel"><div class="qp-actions qp-lunch-action"><button type="button" class="btn primary" onclick="document.getElementById('openDailyLinesBtn').click()">+ Mittag · Tageswerte erfassen</button></div><div id="qpLunchHistory" class="qp-lunch-grid"><div id="qpLunchWeek"></div><section class="card qp-card qp-dish-card"><h3>Ø Verkäufe je Gericht</h3><label class="qp-field qp-search">Gericht suchen<input id="qpLunchQuery" type="search" placeholder="z. B. Currywurst"></label><div id="qpLunchDishList"></div></section></div><details class="qp-more"><summary>Prognose & weitere Planung<small>Bisherige Prognosefunktionen öffnen</small></summary>
       <section class="forecast-cockpit" id="forecastCard">
         <div class="cockpit-orbit orbit-a"></div><div class="cockpit-orbit orbit-b"></div>
         <div class="cockpit-head">
@@ -868,7 +868,7 @@ html[data-theme="dark"] .source-note b,html[data-theme="dark"] .day b,html[data-
         </div>
       </details>
 </details></div><div id="qpMorningForecast" class="qp-panel" hidden>
-<section class="card qp-card"><h3>Früh · Tageswerte erfassen</h3><form id="qpMorningForm"><label class="qp-field">Datum<input type="date" id="qpDate" required></label><div class="qp-site-grid"><fieldset><legend>Schwabach</legend><label class="qp-field">Speisenbezeichnung<input type="text" id="qpNameschwabach" placeholder="z. B. Currywurst" maxlength="180"></label><label class="qp-field">Verkaufte Portionen<input type="number" id="qpSoldschwabach" placeholder="Anzahl" min="0" max="100000" step="1" inputmode="numeric"></label></fieldset><fieldset><legend>Roth</legend><label class="qp-field">Speisenbezeichnung<input type="text" id="qpNameroth" placeholder="z. B. Currywurst" maxlength="180"></label><label class="qp-field">Verkaufte Portionen<input type="number" id="qpSoldroth" placeholder="Anzahl" min="0" max="100000" step="1" inputmode="numeric"></label></fieldset></div><div class="qp-actions"><button type="submit" class="btn primary">Tageswerte speichern</button></div><div id="qpMorningStatus" role="status" aria-live="polite"></div></form></section>
+<section class="card qp-card qp-capture"><form id="qpMorningForm"><div class="qp-capture-head"><h3>Früh · Tageswerte erfassen</h3><label class="qp-field">Datum<input type="date" id="qpDate" required></label></div><div class="qp-site-grid"><fieldset><legend>Schwabach</legend><label class="qp-field">Speisenbezeichnung<input type="text" id="qpNameschwabach" placeholder="z. B. Currywurst" maxlength="180"></label><label class="qp-field">Verkaufte Portionen<input type="number" id="qpSoldschwabach" placeholder="Anzahl" min="0" max="100000" step="1" inputmode="numeric"></label></fieldset><fieldset><legend>Roth</legend><label class="qp-field">Speisenbezeichnung<input type="text" id="qpNameroth" placeholder="z. B. Currywurst" maxlength="180"></label><label class="qp-field">Verkaufte Portionen<input type="number" id="qpSoldroth" placeholder="Anzahl" min="0" max="100000" step="1" inputmode="numeric"></label></fieldset></div><div class="qp-actions"><button type="submit" class="btn primary">Tageswerte speichern</button></div><div id="qpMorningStatus" role="status" aria-live="polite"></div></form></section>
 <label class="qp-field qp-search">Gericht suchen<input id="qpMorningQuery" type="search" placeholder="z. B. Currywurst"></label>
 <div class="qp-summary-grid"><div id="qpSiteschwabach"></div><div id="qpSiteroth"></div></div></div>
     </section>
@@ -1088,7 +1088,7 @@ function applyTheme(theme,{persist=true}={}){
   if(document.body)document.body.setAttribute('data-theme',next);
   if(persist){try{localStorage.setItem('qulora_theme',next)}catch(e){}}
   const meta=document.querySelector('meta[name="theme-color"]');
-  if(meta)meta.setAttribute('content',next==='dark'?'#151d13':'#f3f6ef');
+  if(meta)meta.setAttribute('content',next==='dark'?'#161e16':'#f7faf6');
   const btn=$('themeToggle'),label=$('themeLabel');
   if(btn){
     const icon=btn.querySelector('.theme-icon');
