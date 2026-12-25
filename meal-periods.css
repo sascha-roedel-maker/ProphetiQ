@@ -1,0 +1,73 @@
+/* QULORA · shared FLORESQ visual language, independent steel-blue palette. */
+html[data-theme="light"],html:not([data-theme]){
+ --qp-bg:#f3f6fa;--qp-card:#fff;--qp-text:#18263a;--qp-muted:#66758a;--qp-line:#dfe6ef;--qp-soft:#eaf1fa;--qp-accent:#2856a0;--qp-active:#214982;--qp-shadow:0 12px 34px rgba(34,58,86,.075);--qp-hero:#17365d;
+}
+html[data-theme="dark"]{
+ --qp-bg:#111925;--qp-card:#1c2736;--qp-text:#eaf0f8;--qp-muted:#a5b4c6;--qp-line:#334257;--qp-soft:#253851;--qp-accent:#87b3f1;--qp-active:#385c92;--qp-shadow:0 12px 34px rgba(0,0,0,.2);--qp-hero:#172d4b;
+}
+html,body{background:var(--qp-bg)!important;color:var(--qp-text)!important}
+html[data-theme]{
+ --bg:var(--qp-bg)!important;--card:var(--qp-card)!important;--text:var(--qp-text)!important;--muted:var(--qp-muted)!important;--line:var(--qp-line)!important;--elev2:var(--qp-soft)!important;--page-accent:var(--qp-accent)!important;--page-accent2:var(--qp-active)!important;--v11-violet:var(--qp-accent)!important;--cyan:var(--qp-accent)!important;--violet:var(--qp-accent)!important
+}
+body .app{max-width:1100px!important;width:100%!important;padding:20px 18px 34px!important}
+html[data-theme] body .topbar{background:var(--qp-card)!important;border:1px solid var(--qp-line)!important;border-radius:22px!important;padding:14px 16px!important;margin:0 0 20px!important;box-shadow:var(--qp-shadow)!important;top:8px!important;backdrop-filter:none!important}
+html[data-theme] .brand-name,html[data-theme] .brand-name b{color:var(--qp-text)!important;text-shadow:none!important;background:none!important;-webkit-text-fill-color:currentColor!important}
+html[data-theme] .brand-name b{color:var(--qp-accent)!important}
+html[data-theme] .brand-name{font-size:26px!important;letter-spacing:-.7px!important;font-weight:850!important}
+html[data-theme] .claim{color:var(--qp-muted)!important;font-size:12px!important}
+html[data-theme] .brand-logo{box-shadow:none!important;border-radius:13px!important}
+html[data-theme] body .card,html[data-theme] body .data-hero,html[data-theme] body .day,html[data-theme] body .lf,html[data-theme] body .forecast-details,html[data-theme] body .forecast-next-step,html[data-theme] body .menu-tools,html[data-theme] body .menu-items{background:var(--qp-card)!important;color:var(--qp-text)!important;border:1px solid var(--qp-line)!important;border-radius:22px!important;box-shadow:var(--qp-shadow)!important}
+html[data-theme] body .btn.primary{background:var(--qp-active)!important;color:#fff!important;box-shadow:none!important;border:1px solid transparent!important;min-height:46px!important;border-radius:14px!important}
+html[data-theme] body .btn.light,html[data-theme] body .theme-toggle,html[data-theme] body .quick-action{background:var(--qp-soft)!important;color:var(--qp-text)!important;border:1px solid var(--qp-line)!important;box-shadow:none!important;border-radius:14px!important}
+html[data-theme] body .nav{background:var(--qp-card)!important;border:1px solid var(--qp-line)!important;box-shadow:var(--qp-shadow)!important;border-radius:24px!important;padding:7px!important;max-width:760px!important}
+html[data-theme] body .nav button{color:var(--qp-muted)!important;background:none!important;box-shadow:none!important}
+html[data-theme] body .nav button.active{background:var(--qp-soft)!important;color:var(--qp-accent)!important;border-radius:16px!important}
+html[data-theme] body .nav button.active .nav-icon{color:var(--qp-accent)!important;background:none!important;box-shadow:none!important}
+html[data-theme] body #forecastCard{background:var(--qp-hero)!important;color:#fff!important;box-shadow:none!important;border-radius:22px!important;border:0!important}
+html[data-theme] body #forecastCard .cockpit-orbit{display:none!important}
+html[data-theme] body #forecastCard .quick-action{background:rgba(255,255,255,.09)!important;color:#fff!important;border-color:rgba(255,255,255,.18)!important}
+html[data-theme] body #forecastCard .quick-action b,html[data-theme] body #forecastCard .quick-action small{color:#fff!important}
+html[data-theme] body #forecastCard .btn.primary{background:#e8f1ff!important;color:#16375f!important}
+html[data-theme] body #forecastCard .forecast-num span{color:white!important;background:none!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important}
+html[data-theme] body .section-head>i,html[data-theme] body .section-head>div>span,html[data-theme] body .head>.k{display:none!important}
+html[data-theme] body .head h2,html[data-theme] body .section-head h2{color:var(--qp-text)!important}
+html[data-theme] body .head p,html[data-theme] body .section-head p{color:var(--qp-muted)!important}
+[hidden]{display:none!important}
+.qp-title{margin:0 0 16px;font-size:32px;font-weight:850;letter-spacing:-1px;line-height:1.15}
+.qp-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:6px;border:1px solid var(--qp-line);background:var(--qp-card);border-radius:19px;margin:0 0 16px;box-shadow:var(--qp-shadow)}
+.qp-tabs button{min-height:48px;border:0;border-radius:13px;background:transparent;color:var(--qp-muted);font-size:15px;font-weight:780;display:flex;align-items:center;justify-content:center;gap:8px}
+.qp-tabs button.selected{background:var(--qp-active);color:#fff}
+.qp-tabs button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8}
+.qp-panel{display:grid;gap:14px}
+.qp-card h3{margin:0 0 12px;color:var(--qp-text);font-size:19px;font-weight:800;letter-spacing:-.35px}
+.qp-card h4{margin:20px 0 10px;font-size:15px;color:var(--qp-text)}
+.qp-muted{display:block;color:var(--qp-muted);font-size:12px;line-height:1.5;margin:0 0 12px}
+.qp-card p:last-child,.qp-card small:last-child{margin-bottom:0}
+.qp-week{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.qp-day{background:var(--qp-soft);border-radius:13px;min-width:0;padding:13px 4px;display:grid;gap:5px;text-align:center;align-content:center}
+.qp-day span{color:var(--qp-muted);font-size:12px;font-weight:750}
+.qp-day b{font-size:clamp(18px,4.4vw,27px);font-weight:850;color:var(--qp-accent);font-variant-numeric:tabular-nums}
+.qp-day small{font-size:10px;color:var(--qp-muted)}
+.qp-dishes{display:grid;gap:0;max-height:430px;overflow:auto;scrollbar-width:thin}
+.qp-dish{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--qp-line)}
+.qp-dish:last-child{border-bottom:0}
+.qp-dish b{font-size:15px;overflow-wrap:anywhere;display:block}
+.qp-dish small{display:block;font-size:11px;color:var(--qp-muted);margin-top:4px}
+.qp-number{text-align:right;white-space:nowrap;flex-shrink:0}
+.qp-number b{font-size:22px;color:var(--qp-accent);font-variant-numeric:tabular-nums}
+.qp-field{display:grid;gap:6px;font-size:12px;font-weight:750;color:var(--qp-muted);min-width:0}
+.qp-field input{width:100%;min-width:0;min-height:47px;border:1px solid var(--qp-line);border-radius:13px;background:var(--qp-card);color:var(--qp-text);padding:10px 12px;font-size:16px;font-weight:500;box-sizing:border-box}
+.qp-site-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.qp-site-grid fieldset{margin:0;padding:13px;min-width:0;border:1px solid var(--qp-line);border-radius:16px;display:grid;gap:10px;background:var(--qp-soft)}
+.qp-site-grid legend{font-size:14px;font-weight:800;color:var(--qp-text);padding:0 5px}
+.qp-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.qp-actions .btn{flex:1}
+.qp-search{display:grid;gap:6px;margin:0}
+.qp-more{border:1px solid var(--qp-line);background:var(--qp-card);border-radius:20px;padding:14px 16px}
+.qp-more>summary{cursor:pointer;list-style:none;color:var(--qp-text);font-weight:800}
+.qp-more>summary::after{content:"＋";float:right;color:var(--qp-accent)}
+.qp-more[open]>summary::after{content:"−"}
+.qp-more[open]>summary{margin-bottom:14px}
+.qp-more>summary small{display:block;font-weight:450;color:var(--qp-muted);font-size:12px;margin-top:5px}
+@media(min-width:850px){.qp-summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+@media(max-width:600px){body .app{padding:10px 13px 30px!important}html[data-theme] body .topbar{padding:11px!important;border-radius:18px!important;gap:7px}.qp-title{font-size:28px}.qp-site-grid{grid-template-columns:1fr}.qp-week{gap:4px}.qp-day{padding:10px 2px}.qp-day small{font-size:9px}.qp-summary-grid{display:grid;gap:14px}}

@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict');
+const p=require('../meal-periods.js');
+let d=p.saveDay([], '2026-12-21',{schwabach:{name:'Currywurst',sold:'11'},roth:{name:'Currywurst',sold:'4'}});
+assert.equal(d.length,2);
+assert.equal(p.dishes(d.filter(r=>r.site==='schwabach'))[0].avg,11);
+assert.equal(p.dishes(d.filter(r=>r.site==='roth'))[0].avg,4);
+assert.equal(p.week(d.filter(r=>r.site==='roth'))[0].avg,4);
+assert.equal(p.week(d.filter(r=>r.site==='roth'))[1].avg,null);
+assert.equal(p.lunchWeek([{date:'2026-12-21',total:42,productLines:{Fastfood:27,ZV:11,Roth:4}}])[0].avg,27);
+assert.equal(p.lunchWeek([{date:'2026-12-21',total:42}])[0].avg,null);
+assert(p.isMorning({mealPeriod:'morning',line:'Fastfood'}));assert(p.isMorning('ZV warm'));assert(!p.isMorning({mealPeriod:'lunch',line:'Fastfood'}));
+d=p.saveDay(d,'2026-12-21',{roth:{name:'Currywurst',sold:'0'}});
+assert.equal(d.length,2);assert.equal(d.find(r=>r.site==='roth').sold,0);
+assert.throws(()=>p.saveDay(d,'2026-12-21',{roth:{name:'Currywurst',sold:''}}));
+assert.throws(()=>p.saveDay(d,'2026-02-31',{roth:{name:'Currywurst',sold:'3'}}));
+console.log('Meal periods: all tests passed');
