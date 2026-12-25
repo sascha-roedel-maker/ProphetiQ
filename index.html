@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0B0F23">
+  <meta name="theme-color" content="#f3f6ef">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="description" content="QULORA – Predictive Culinary Intelligence. Nachfrage prognostizieren, Gerichte planen und Produktion optimieren.">
@@ -1088,7 +1088,7 @@ function applyTheme(theme,{persist=true}={}){
   if(document.body)document.body.setAttribute('data-theme',next);
   if(persist){try{localStorage.setItem('qulora_theme',next)}catch(e){}}
   const meta=document.querySelector('meta[name="theme-color"]');
-  if(meta)meta.setAttribute('content',next==='dark'?'#12182C':'#E8EDF6');
+  if(meta)meta.setAttribute('content',next==='dark'?'#151d13':'#f3f6ef');
   const btn=$('themeToggle'),label=$('themeLabel');
   if(btn){
     const icon=btn.querySelector('.theme-icon');

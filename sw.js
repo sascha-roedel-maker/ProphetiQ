@@ -1,4 +1,4 @@
-const CACHE='qulora-v12-meal-periods';
+const CACHE='qulora-v12-meal-periods-green';
 const CORE=['./manifest.webmanifest','./icon-192.png','./icon-512.png','./web-ranking-data.json','./meal-periods.js','./meal-periods.css'];
 
 self.addEventListener('install',event=>{

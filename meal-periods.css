@@ -1,13 +1,16 @@
-/* QULORA · shared FLORESQ visual language, independent steel-blue palette. */
+/* QULORA · shared FLORESQ visual language, WISAG-inspired moss and sage green palette. */
 html[data-theme="light"],html:not([data-theme]){
- --qp-bg:#f3f6fa;--qp-card:#fff;--qp-text:#18263a;--qp-muted:#66758a;--qp-line:#dfe6ef;--qp-soft:#eaf1fa;--qp-accent:#2856a0;--qp-active:#214982;--qp-shadow:0 12px 34px rgba(34,58,86,.075);--qp-hero:#17365d;
+ --qp-bg:#f3f6ef;--qp-card:#fff;--qp-text:#222c1c;--qp-muted:#65705d;--qp-line:#dce4d5;--qp-soft:#eaf0e2;--qp-accent:#4b672f;--qp-active:#405b29;--qp-shadow:0 12px 34px rgba(46,70,30,.075);--qp-hero:#2f4623;
 }
 html[data-theme="dark"]{
- --qp-bg:#111925;--qp-card:#1c2736;--qp-text:#eaf0f8;--qp-muted:#a5b4c6;--qp-line:#334257;--qp-soft:#253851;--qp-accent:#87b3f1;--qp-active:#385c92;--qp-shadow:0 12px 34px rgba(0,0,0,.2);--qp-hero:#172d4b;
+ --qp-bg:#151d13;--qp-card:#202b1c;--qp-text:#edf3e8;--qp-muted:#b2c2a8;--qp-line:#35462f;--qp-soft:#2c3c25;--qp-accent:#b0ca8e;--qp-active:#4b6735;--qp-shadow:0 12px 34px rgba(0,0,0,.2);--qp-hero:#283c20;
 }
 html,body{background:var(--qp-bg)!important;color:var(--qp-text)!important}
 html[data-theme]{
- --bg:var(--qp-bg)!important;--card:var(--qp-card)!important;--text:var(--qp-text)!important;--muted:var(--qp-muted)!important;--line:var(--qp-line)!important;--elev2:var(--qp-soft)!important;--page-accent:var(--qp-accent)!important;--page-accent2:var(--qp-active)!important;--v11-violet:var(--qp-accent)!important;--cyan:var(--qp-accent)!important;--violet:var(--qp-accent)!important
+ --bg:var(--qp-bg)!important;--card:var(--qp-card)!important;--text:var(--qp-text)!important;--muted:var(--qp-muted)!important;--line:var(--qp-line)!important;--elev2:var(--qp-soft)!important;--page-accent:var(--qp-accent)!important;--page-accent2:var(--qp-active)!important;--v11-violet:var(--qp-accent)!important;--cyan:var(--qp-accent)!important;--violet:var(--qp-accent)!important;
+ --cyan2:var(--qp-accent)!important;--v11-cyan:var(--qp-accent)!important;--v11-blue:var(--qp-accent)!important;--v11-pink:var(--qp-accent)!important;--v11-mint:var(--qp-accent)!important;
+ --elev:var(--qp-card)!important;--shell:var(--qp-card)!important;--shell-solid:var(--qp-card)!important;--glass:var(--qp-card)!important;--navText:var(--qp-muted)!important;
+ --cyanSoft:var(--qp-soft)!important;--violetSoft:var(--qp-soft)!important;--pinkSoft:var(--qp-soft)!important;--shadow-soft:var(--qp-shadow)!important;--shadow:var(--qp-shadow)!important
 }
 body .app{max-width:1100px!important;width:100%!important;padding:20px 18px 34px!important}
 html[data-theme] body .topbar{background:var(--qp-card)!important;border:1px solid var(--qp-line)!important;border-radius:22px!important;padding:14px 16px!important;margin:0 0 20px!important;box-shadow:var(--qp-shadow)!important;top:8px!important;backdrop-filter:none!important}
@@ -27,7 +30,7 @@ html[data-theme] body #forecastCard{background:var(--qp-hero)!important;color:#f
 html[data-theme] body #forecastCard .cockpit-orbit{display:none!important}
 html[data-theme] body #forecastCard .quick-action{background:rgba(255,255,255,.09)!important;color:#fff!important;border-color:rgba(255,255,255,.18)!important}
 html[data-theme] body #forecastCard .quick-action b,html[data-theme] body #forecastCard .quick-action small{color:#fff!important}
-html[data-theme] body #forecastCard .btn.primary{background:#e8f1ff!important;color:#16375f!important}
+html[data-theme] body #forecastCard .btn.primary{background:#edf3e5!important;color:#2f4623!important}
 html[data-theme] body #forecastCard .forecast-num span{color:white!important;background:none!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important}
 html[data-theme] body .section-head>i,html[data-theme] body .section-head>div>span,html[data-theme] body .head>.k{display:none!important}
 html[data-theme] body .head h2,html[data-theme] body .section-head h2{color:var(--qp-text)!important}
@@ -87,3 +90,8 @@ html[data-theme] body .demo-pill.live:before{background:var(--qp-accent)!importa
  html[data-theme] body .demo-pill{font-size:9px!important;letter-spacing:0!important;padding:0 8px!important}
  html[data-theme] body .demo-pill:before{margin-right:4px!important}
 }
+
+/* Keep the existing QULORA artwork, but harmonise its on-screen colour with the module. */
+html[data-theme] body .brand-logo{filter:grayscale(1) sepia(.8) hue-rotate(35deg) saturate(1.7)!important}
+html[data-theme] body .field input,html[data-theme] body .field textarea,html[data-theme] body .field select,html[data-theme] body .search input,html[data-theme] body .manual-history{background:var(--qp-card)!important;border-color:var(--qp-line)!important;color:var(--qp-text)!important}
+html[data-theme] body .import-zone,html[data-theme] body .source-note{background:var(--qp-soft)!important;color:var(--qp-muted)!important;border-color:var(--qp-line)!important}
