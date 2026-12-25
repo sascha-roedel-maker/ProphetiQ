@@ -65,10 +65,10 @@
  function node(tag,txt,cls){const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n}
  const fmt=x=>x===null?'—':Number(x).toLocaleString('de-DE',{maximumFractionDigits:1});
  function section(title){const n=node('section',undefined,'card qp-card');n.append(node('h3',title));return n}
- function weekView(items){const box=node('div',undefined,'qp-week');for(const r of items){const d=node('div',undefined,'qp-day');d.append(node('span',r.label),node('b',fmt(r.avg)),node('small',r.n?r.n+' Tage':'Keine Daten'));box.append(d)}return box}
+ function weekView(items){const box=node('div',undefined,'qp-week');for(const r of items){const d=node('div',undefined,'qp-day');d.append(node('span',r.label),node('b',fmt(r.avg)),node('small',r.n===1?'1 Tag':r.n?r.n+' Tage':'Keine Daten'));box.append(d)}return box}
  function dishView(items,limit=Infinity){
   const box=node('div',undefined,'qp-dishes');if(!items.length){box.append(node('p','Keine erfassten Verkäufe für dieses Gericht.','qp-muted'));return box}
-  for(const s of items.slice(0,limit)){const r=node('div',undefined,'qp-dish'),left=node('div');left.append(node('b',s.name),node('small',s.n+' Einsätze · zuletzt '+s.last+' · '+s.min+'–'+s.max));const right=node('div',undefined,'qp-number');right.append(node('b',fmt(s.avg)),node('small','Ø verkauft'));r.append(left,right);box.append(r)}return box
+  for(const s of items.slice(0,limit)){const r=node('div',undefined,'qp-dish'),left=node('div');left.append(node('b',s.name),node('small',s.n+(s.n===1?' Einsatz':' Einsätze')+' · zuletzt '+s.last+(s.min!==s.max?' · '+s.min+'–'+s.max:'')));const right=node('div',undefined,'qp-number');right.append(node('b',fmt(s.avg)),node('small','Ø verkauft'));r.append(left,right);box.append(r)}return box
  }
  function showPeriod(p){
   period=p==='morning'?'morning':'lunch';

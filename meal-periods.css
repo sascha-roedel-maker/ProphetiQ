@@ -71,3 +71,19 @@ html[data-theme] body .head p,html[data-theme] body .section-head p{color:var(--
 .qp-more>summary small{display:block;font-weight:450;color:var(--qp-muted);font-size:12px;margin-top:5px}
 @media(min-width:850px){.qp-summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
 @media(max-width:600px){body .app{padding:10px 13px 30px!important}html[data-theme] body .topbar{padding:11px!important;border-radius:18px!important;gap:7px}.qp-title{font-size:28px}.qp-site-grid{grid-template-columns:1fr}.qp-week{gap:4px}.qp-day{padding:10px 2px}.qp-day small{font-size:9px}.qp-summary-grid{display:grid;gap:14px}}
+/* Avoid leftover immersive styling on analytical, non-interactive cards. */
+html[data-theme] body .page.active{animation:none!important}
+html[data-theme] body .qp-card::before,html[data-theme] body .qp-card::after{content:none!important;display:none!important}
+html[data-theme] body .brand{min-width:0!important;flex:1 1 auto!important;gap:10px!important}
+html[data-theme] body .brand>div{min-width:0!important}
+html[data-theme] body .top-actions{flex:0 0 auto!important;gap:6px!important}
+html[data-theme] body .claim{letter-spacing:0!important;text-transform:none!important;white-space:normal!important}
+html[data-theme] body .demo-pill.live{color:var(--qp-accent)!important;background:var(--qp-soft)!important;border-color:var(--qp-line)!important}
+html[data-theme] body .demo-pill.live:before{background:var(--qp-accent)!important;box-shadow:none!important}
+@media(max-width:600px){
+ html[data-theme] body .brand-name{font-size:23px!important;letter-spacing:-.7px!important}
+ html[data-theme] body .brand-logo{width:37px!important;height:37px!important;flex:0 0 37px!important}
+ html[data-theme] body .brand .claim{display:none!important}
+ html[data-theme] body .demo-pill{font-size:9px!important;letter-spacing:0!important;padding:0 8px!important}
+ html[data-theme] body .demo-pill:before{margin-right:4px!important}
+}
