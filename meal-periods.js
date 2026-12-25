@@ -63,7 +63,8 @@
  let mounted=false,adapter=null,period='lunch';
  const el=id=>document.getElementById(id);
  function node(tag,txt,cls){const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n}
- const fmt=x=>x===null?'—':Number(x).toLocaleString('de-DE',{maximumFractionDigits:1});
+ // Round only display quantities, never the statistical inputs or averages.
+ const fmt=x=>x===null?'—':Math.round(Number(x)).toLocaleString('de-DE');
  function section(title){const n=node('section',undefined,'card qp-card');n.append(node('h3',title));return n}
  function weekView(items,sharedMax=0){
   const box=node('div',undefined,'qp-week'),max=Math.max(1,sharedMax,...items.map(x=>x.avg??0));
@@ -146,5 +147,5 @@
   for(const key of ['Forecast','Menu'])for(const p of ['morning','lunch'])el('qp'+key+p).addEventListener('click',()=>showPeriod(p));
   populateDate();showPeriod('lunch');
  }
- return{isMorning,isSupplement,rows,saveDay,week,dishes,lunchWeek,mount,refresh,populateDate};
+ return{isMorning,isSupplement,rows,saveDay,week,dishes,lunchWeek,formatPortions:fmt,mount,refresh,populateDate};
 });

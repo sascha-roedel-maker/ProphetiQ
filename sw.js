@@ -1,5 +1,5 @@
-const CACHE='qulora-v12-2-0-emerald';
-const CORE=['./manifest.webmanifest','./icon-192.png','./icon-512.png','./web-ranking-data.json','./meal-periods.js?v=12.2.0','./meal-periods.css?v=12.2.0'];
+const CACHE='qulora-v12-2-1-emerald';
+const CORE=['./manifest.webmanifest','./icon-192.png','./icon-512.png','./web-ranking-data.json','./meal-periods.js?v=12.2.1','./meal-periods.css?v=12.2.1'];
 
 self.addEventListener('install',event=>{
   event.waitUntil(

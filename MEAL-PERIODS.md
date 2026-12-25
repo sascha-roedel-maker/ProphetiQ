@@ -5,3 +5,5 @@
 - Eigenständiges, helles QULORA-Analyse-Cockpit mit Smaragdgrün, neutralen weißen Karten, horizontalen Wochentagsdiagrammen, flacher Navigation und optionalem Dunkelmodus. Die bestehende Datengrundlage bleibt erhalten.
 - Lokale Speicherung bleibt unter demselben QULORA-Schlüssel. Frühstücksdaten werden als `morningSpecials` im bisherigen JSON-Backup gespeichert. Keine neue Datenbank oder Produktionsbereitstellung.
 - Tests: `node tests/meal-periods.cjs`; Browser: `npm install --no-save --ignore-scripts playwright@1.62.1`, `npx playwright install chromium`, `node tests/browser.cjs`.
+
+- Angezeigte Durchschnittsportionen sind kaufmännisch auf ganze Essen gerundet; intern bleibt die Berechnung ungerundet.
