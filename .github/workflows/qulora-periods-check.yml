@@ -1,9 +1,9 @@
 name: QULORA meal periods
 on:
   push:
-    branches: ['qulora/meal-periods-breakfast-roth','qulora/floresq-light-redesign','qulora/emerald-analytics','qulora/whole-portions','qulora/forecast-focus','qulora/professional-minimal','qulora/graphite-lime','qulora/analysis','qulora/signal-design']
+    branches: ['qulora/meal-periods-breakfast-roth','qulora/floresq-light-redesign','qulora/emerald-analytics','qulora/whole-portions','qulora/forecast-focus','qulora/professional-minimal','qulora/graphite-lime','qulora/analysis','qulora/signal-design','qulora/photo-design']
   pull_request:
-    paths: ['index.html','meal-periods.js','meal-periods.css','qulora-analysis.js','tests/**']
+    paths: ['index.html','meal-periods.js','meal-periods.css','qulora-analysis.js','assets/**','tests/**']
 permissions:
   contents: read
 jobs:

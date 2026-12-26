@@ -596,3 +596,43 @@ html[data-theme] body #dataPage .data-collapse{border-radius:16px!important}
 }
 @media(max-width:350px){.qv-hero-content{max-width:90%}.qv-hero-art{opacity:.28}.qv-hero p{max-width:200px}}
 @media(prefers-reduced-motion:reduce){.qv-hero *,#forecastPage .qp-estimate *,html[data-theme] body .nav button{transition:none!important;animation:none!important}}
+
+/* QULORA 12.8 — original brand photographs, served locally as optimized WebP. */
+.qv-hero{background:#20251F!important;min-height:235px;box-shadow:0 12px 32px #1c261524}
+.qv-hero::before{display:none!important}
+.qv-hero-content{max-width:68%}
+.qv-hero-label{color:#D0D7C6!important}
+.qv-hero p{color:#D3D7CD!important}
+.qv-photo-wrap{position:absolute;inset:0 0 0 auto;width:61%;overflow:hidden;pointer-events:none;z-index:0}
+.qv-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:73% 50%;filter:none}
+.qv-photo-wrap::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#20251F 0%,rgba(32,37,31,.94) 7%,rgba(32,37,31,.63) 26%,rgba(32,37,31,.15) 48%,transparent 73%),linear-gradient(0deg,#151b1430,transparent 58%)}
+.qv-forecast-hero .qv-photo{object-position:72% 54%}
+.qv-analysis-hero{min-height:210px}
+.qv-analysis-hero .qv-photo-wrap{width:63%}
+.qv-analysis-hero .qv-photo{object-position:90% 49%}
+.qv-analysis-hero .qv-photo-wrap::after{background:linear-gradient(90deg,#20251F 0%,rgba(32,37,31,.98) 9%,rgba(32,37,31,.81) 28%,rgba(32,37,31,.28) 55%,transparent 76%)}
+.qv-data-photo-hero{min-height:153px;padding:22px 30px}
+.qv-data-photo-hero h2{font-size:clamp(28px,4.35vw,42px)!important;margin:0 0 8px!important;letter-spacing:-.05em!important}
+.qv-data-photo-hero .qv-photo-wrap{width:57%}
+.qv-data-photo-hero .qv-photo{object-position:92% 54%}
+.qv-data-photo-hero .qv-photo-wrap::after{background:linear-gradient(90deg,#20251F 0%,rgba(32,37,31,.94) 9%,rgba(32,37,31,.6) 32%,transparent 72%)}
+@media(min-width:721px) and (max-width:950px){
+ .qv-hero-content{max-width:73%}.qv-hero{min-height:214px}.qv-analysis-hero{min-height:190px}.qv-data-photo-hero{min-height:146px}
+ .qv-hero .qv-photo-wrap{width:65%}
+}
+@media(max-width:720px){
+ .qv-hero{min-height:177px;padding:19px 18px}
+ .qv-hero-content{max-width:78%}
+ .qv-hero .qv-photo-wrap{width:78%}
+ .qv-photo{object-position:75% 50%}
+ .qv-hero .qv-photo-wrap::after{background:linear-gradient(90deg,#20251F 0%,rgba(32,37,31,.94) 10%,rgba(32,37,31,.72) 30%,rgba(32,37,31,.32) 60%,rgba(32,37,31,.05) 100%),linear-gradient(0deg,#171b1640,transparent 45%)}
+ .qv-forecast-hero .qv-photo{object-position:75% 50%}
+ .qv-analysis-hero .qv-photo{object-position:88% 55%}
+ .qv-analysis-hero .qv-photo-wrap::after{background:linear-gradient(90deg,#20251F 0%,rgba(32,37,31,.94) 9%,rgba(32,37,31,.72) 34%,rgba(32,37,31,.22) 70%,transparent 100%)}
+ .qv-analysis-hero{min-height:171px}
+ .qv-data-photo-hero{min-height:123px;padding:17px}
+ .qv-data-photo-hero h2{font-size:27px!important}
+ .qv-data-photo-hero .qv-photo-wrap{width:68%}
+ .qv-data-photo-hero .qv-hero-content{max-width:76%}
+}
+@media(max-width:350px){.qv-hero-content{max-width:89%}.qv-hero{min-height:170px}.qv-data-photo-hero{min-height:120px}}
