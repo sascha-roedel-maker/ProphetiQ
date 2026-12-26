@@ -1,5 +1,5 @@
-const CACHE='qulora-v12-7-0-signal';
-const CORE=['./manifest.webmanifest','./icon-192.png','./icon-512.png','./web-ranking-data.json','./meal-periods.js?v=12.7.0','./meal-periods.css?v=12.7.0','./qulora-analysis.js?v=12.7.0'];
+const CACHE='qulora-v12-8-0-photo';
+const CORE=['./manifest.webmanifest','./icon-192.png','./icon-512.png','./web-ranking-data.json','./meal-periods.js?v=12.8.0','./meal-periods.css?v=12.8.0','./qulora-analysis.js?v=12.8.0','./assets/forecast-kitchen.webp?v=12.8.0','./assets/analysis-lunch.webp?v=12.8.0','./assets/data-kitchen.webp?v=12.8.0'];
 
 self.addEventListener('install',event=>{
   event.waitUntil(
@@ -60,7 +60,7 @@ self.addEventListener('fetch',event=>{
 
   event.respondWith(
     caches.match(event.request).then(hit=>hit||fetch(event.request).then(async response=>{
-      if(response.ok&&/\/(?:meal-periods\.(?:js|css)|qulora-analysis\.js)$/.test(url.pathname)){
+      if(response.ok&&/\/(?:meal-periods\.(?:js|css)|qulora-analysis\.js|assets\/(?:forecast-kitchen|analysis-lunch|data-kitchen)\.webp)$/.test(url.pathname)){
         try{const c=await caches.open(CACHE);await c.put(event.request,response.clone())}catch(e){}
       }
       return response;
