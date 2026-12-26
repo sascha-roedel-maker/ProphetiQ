@@ -636,3 +636,16 @@ html[data-theme] body #dataPage .data-collapse{border-radius:16px!important}
  .qv-data-photo-hero .qv-hero-content{max-width:76%}
 }
 @media(max-width:350px){.qv-hero-content{max-width:89%}.qv-hero{min-height:170px}.qv-data-photo-hero{min-height:120px}}
+
+/* Editorial crop: show the chef's face, hands and plate together instead of clipping the head. */
+@media(min-width:721px){
+ .qv-forecast-hero{min-height:258px}
+ .qv-forecast-hero .qv-photo-wrap{width:53%}
+ .qv-forecast-hero .qv-photo{object-fit:contain;object-position:right center}
+ .qv-forecast-hero .qv-photo-wrap::after{background:linear-gradient(90deg,#20251F 0%,rgba(32,37,31,.96) 17%,rgba(32,37,31,.63) 38%,transparent 65%)}
+}
+@media(max-width:720px){.qv-forecast-hero .qv-photo{object-position:77% 36%}}
+html[data-theme] body #dataPage .operating-data-card{background:var(--qp-card)!important;border-color:var(--qp-line)!important}
+html[data-theme] body #dataPage .operating-data-card::before{display:none!important}
+html[data-theme] body #dataPage .operating-head .k{color:var(--qp-accent)!important}
+html[data-theme] body #dataPage .profile-state{background:var(--qp-soft)!important;color:var(--qp-accent)!important}

@@ -1,5 +1,5 @@
-const CACHE='qulora-v12-8-0-photo';
-const CORE=['./manifest.webmanifest','./icon-192.png','./icon-512.png','./web-ranking-data.json','./meal-periods.js?v=12.8.0','./meal-periods.css?v=12.8.0','./qulora-analysis.js?v=12.8.0','./assets/forecast-kitchen.webp?v=12.8.0','./assets/analysis-lunch.webp?v=12.8.0','./assets/data-kitchen.webp?v=12.8.0'];
+const CACHE='qulora-v12-8-1-photo';
+const CORE=['./manifest.webmanifest','./icon-192.png','./icon-512.png','./web-ranking-data.json','./meal-periods.js?v=12.8.1','./meal-periods.css?v=12.8.1','./qulora-analysis.js?v=12.8.1','./assets/forecast-kitchen.webp?v=12.8.1','./assets/analysis-lunch.webp?v=12.8.1','./assets/data-kitchen.webp?v=12.8.1'];
 
 self.addEventListener('install',event=>{
   event.waitUntil(
