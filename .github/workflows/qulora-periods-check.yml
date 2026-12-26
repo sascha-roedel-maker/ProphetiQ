@@ -1,9 +1,9 @@
 name: QULORA meal periods
 on:
   push:
-    branches: ['qulora/meal-periods-breakfast-roth','qulora/floresq-light-redesign','qulora/emerald-analytics','qulora/whole-portions','qulora/forecast-focus','qulora/professional-minimal','qulora/graphite-lime']
+    branches: ['qulora/meal-periods-breakfast-roth','qulora/floresq-light-redesign','qulora/emerald-analytics','qulora/whole-portions','qulora/forecast-focus','qulora/professional-minimal','qulora/graphite-lime','qulora/analysis']
   pull_request:
-    paths: ['index.html','meal-periods.js','meal-periods.css','tests/**']
+    paths: ['index.html','meal-periods.js','meal-periods.css','qulora-analysis.js','tests/**']
 permissions:
   contents: read
 jobs:
@@ -12,6 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - run: node tests/meal-periods.cjs
+      - run: node tests/analysis.cjs
       - run: npm install --no-save --ignore-scripts playwright@1.62.1
       - run: npx playwright install --with-deps chromium
       - run: node tests/browser.cjs

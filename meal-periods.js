@@ -127,7 +127,7 @@
    const card=node('div',undefined,'qp-estimate');card.setAttribute('role','row');
    const name=node('div',undefined,'qp-estimate-name');name.setAttribute('role','cell');name.append(node('h3',item.name));
    const basis=item.n===0?'Noch keine Verkaufszahlen':item.n+' '+(item.basis==='weekday'?(item.n===1?'vergleichbarer Wochentag':'vergleichbare Wochentage'):(item.n===1?'erfasster Tag':'erfasste Tage'));
-   const detail=node('small',basis,'qp-estimate-basis');detail.setAttribute('role','cell');
+   const detail=node('small',basis,'qp-estimate-basis');detail.setAttribute('role','cell');if(item.basis==='weekday'&&item.n>=10)detail.append(node('span','Gute Datenlage','qp-good-data'));
    const number=node('div',fmt(item.avg),'qp-estimate-value'+(item.avg===null?' is-missing':''));number.setAttribute('role','cell');number.setAttribute('aria-label',item.avg===null?'Keine Prognose möglich':fmt(item.avg)+' erwartete Essen');
    card.append(name,detail,number);output.push(card);
   }
