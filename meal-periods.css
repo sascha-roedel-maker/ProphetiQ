@@ -649,3 +649,36 @@ html[data-theme] body #dataPage .operating-data-card{background:var(--qp-card)!i
 html[data-theme] body #dataPage .operating-data-card::before{display:none!important}
 html[data-theme] body #dataPage .operating-head .k{color:var(--qp-accent)!important}
 html[data-theme] body #dataPage .profile-state{background:var(--qp-soft)!important;color:var(--qp-accent)!important}
+
+/* QULORA 12.9 — compact editorial photo accents. All imagery is illustrative. */
+#forecastPage .qp-estimate{grid-template-columns:minmax(0,1fr) minmax(88px,.78fr)!important;grid-template-areas:"name photo" "number photo" "basis basis" "track track"!important;gap:7px 12px!important;align-items:center}
+#forecastPage .qp-estimate-name{align-self:start}
+#forecastPage .qv-estimate-photo{display:block;grid-area:photo!important;align-self:stretch;justify-self:end;width:100%;max-width:180px;height:100%;max-height:137px;min-height:94px;object-fit:cover;object-position:center;border-radius:13px;border:1px solid var(--qp-line);background:var(--qp-soft);box-shadow:none}
+#forecastPage .qp-estimate-value{min-width:0;font-size:clamp(39px,5.6vw,63px)!important}
+#forecastPage .qp-estimate-value::after{white-space:normal;line-height:1.15}
+#forecastPage .qp-estimate-basis{min-width:0}
+#analysisPage .qa-top .qa-panel-head,#analysisPage .qa-low .qa-panel-head{align-items:center;min-height:82px;gap:11px}
+#analysisPage .qa-top .qa-panel-head>div,#analysisPage .qa-low .qa-panel-head>div{flex:1;min-width:0}
+#analysisPage .qa-rank-photo{display:block;width:clamp(95px,12vw,155px);height:82px;object-fit:cover;object-position:center;flex:none;border-radius:12px;border:1px solid var(--qp-line);filter:grayscale(1)}
+#analysisPage .qa-top .qa-panel-head h3,#analysisPage .qa-low .qa-panel-head h3{overflow-wrap:normal}
+@media(min-width:721px){
+ .qv-forecast-hero .qv-photo{position:absolute;right:0;top:0;width:auto;height:100%;max-width:100%;object-fit:contain;object-position:right center;mask-image:linear-gradient(90deg,transparent 0%,#000 30%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 30%)}
+}
+@media(max-width:720px){
+ #forecastPage .qp-estimate{grid-template-columns:62px minmax(0,1fr) auto!important;grid-template-areas:"photo name number" "photo basis number" "track track track"!important;gap:3px 9px!important;min-height:96px!important;padding:11px 12px!important}
+ #forecastPage .qv-estimate-photo{width:62px;height:62px;min-height:62px;max-height:62px;max-width:62px;border-radius:10px;justify-self:start;align-self:center}
+ #forecastPage .qp-estimate-value{font-size:36px!important;min-width:60px}
+ #forecastPage .qp-estimate-basis{font-size:10px!important}
+ #forecastPage .qp-estimate h3{font-size:14px!important}
+ #forecastPage .qp-good-data{font-size:9px!important}
+ #analysisPage .qa-top .qa-panel-head,#analysisPage .qa-low .qa-panel-head{min-height:64px;gap:8px}
+ #analysisPage .qa-rank-photo{width:92px;height:63px;border-radius:10px}
+ #analysisPage .qa-panel-head h3{font-size:16px!important}
+ #analysisPage .qa-panel-head p{font-size:12px!important}
+}
+@media(max-width:350px){
+ #forecastPage .qp-estimate{grid-template-columns:52px minmax(0,1fr) auto!important;gap:3px 7px!important}
+ #forecastPage .qv-estimate-photo{width:52px;height:56px;min-height:56px;max-height:56px;max-width:52px}
+ #forecastPage .qp-estimate-value{font-size:32px!important;min-width:54px}
+ #analysisPage .qa-rank-photo{width:67px;height:59px}
+}
