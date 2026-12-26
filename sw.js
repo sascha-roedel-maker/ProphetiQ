@@ -1,5 +1,5 @@
-const CACHE='qulora-v12-9-1-color-craft';
-const CORE=['./manifest.webmanifest','./icon-192.png','./icon-512.png','./web-ranking-data.json','./meal-periods.js?v=12.9.1','./meal-periods.css?v=12.9.1','./qulora-analysis.js?v=12.9.1','./assets/forecast-kitchen.webp?v=12.9.1','./assets/forecast-flame.webp?v=12.9.1','./assets/analysis-lunch.webp?v=12.9.1','./assets/data-kitchen.webp?v=12.9.1','./assets/editorial-fastfood.webp?v=12.9.1','./assets/editorial-greenwork.webp?v=12.9.1','./assets/editorial-crossover.webp?v=12.9.1','./assets/editorial-breakfast.webp?v=12.9.1','./assets/editorial-tops.webp?v=12.9.1','./assets/editorial-review.webp?v=12.9.1'];
+const CACHE='qulora-v12-9-2-professional';
+const CORE=['./manifest.webmanifest','./icon-192.png','./icon-512.png','./web-ranking-data.json','./meal-periods.js?v=12.9.2','./meal-periods.css?v=12.9.2','./qulora-analysis.js?v=12.9.2','./assets/forecast-kitchen.webp?v=12.9.2','./assets/forecast-flame.webp?v=12.9.2','./assets/analysis-lunch.webp?v=12.9.2','./assets/data-kitchen.webp?v=12.9.2','./assets/editorial-fastfood.webp?v=12.9.2','./assets/editorial-greenwork.webp?v=12.9.2','./assets/editorial-crossover.webp?v=12.9.2','./assets/editorial-breakfast.webp?v=12.9.2','./assets/editorial-tops.webp?v=12.9.2','./assets/editorial-review.webp?v=12.9.2'];
 
 self.addEventListener('install',event=>{
   event.waitUntil(
