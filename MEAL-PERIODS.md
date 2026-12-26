@@ -14,3 +14,6 @@
 
 ## 12.4 – Minimalistische Planungsansicht
 - Eine zusammenhängende Tabelle statt Einzelkarten; Betriebstag mit Wochentag, gemeinsame Spaltenüberschriften, kontrastreiche ganzzahlige Prognosen. Funktion und Datenmodell bleiben unverändert.
+
+## 12.5 – Graphit und Limette
+- Farbvariante C: Graphit (#292D29), Limette (#ACC447) als kleiner Akzent, nahezu Weiß (#F8F9F6). Auch der Dunkelmodus nutzt neutrale Graphitflächen. Datenlogik und Struktur der Prognosetabelle unverändert.

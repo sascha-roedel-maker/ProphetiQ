@@ -386,3 +386,33 @@ html[data-theme] body .qp-card,html[data-theme] body .data-hero{box-shadow:none!
  #forecastPage #qpMorningCapture:not([open]){justify-self:stretch;width:100%;max-width:none}
  #forecastPage #qpMorningCapture:not([open])>summary{text-align:center}
 }
+
+/* QULORA 12.5 — approved Graphite / Lime. Keep lime an accent, never a content background. */
+html[data-theme="light"],html:not([data-theme]){
+ --qp-bg:#F8F9F6;--qp-card:#FFFFFF;--qp-text:#292D29;--qp-muted:#646960;--qp-line:#E1E4DC;--qp-soft:#EFF1EB;
+ --qp-active:#292D29;--qp-active-text:#FFFFFF;--qp-accent:#58681E;--qp-highlight:#ACC447;
+ --qp-logo-bg:#292D29;--qp-logo-text:#ACC447;
+ --qp-shadow:0 3px 12px rgba(41,45,41,.035);--qp-hero:#FFFFFF;--qp-bar:#ACBD72;--qp-bar-soft:#ECEFE7;--qp-hero-border:#E1E4DC;
+}
+html[data-theme="dark"]{
+ --qp-bg:#191B18;--qp-card:#242824;--qp-text:#F4F5F1;--qp-muted:#B4B8AC;--qp-line:#3B4038;--qp-soft:#2F332E;
+ --qp-active:#E6E9E0;--qp-active-text:#292D29;--qp-accent:#ACC447;--qp-highlight:#ACC447;
+ --qp-logo-bg:#363C33;--qp-logo-text:#ACC447;
+ --qp-shadow:0 3px 12px rgba(0,0,0,.15);--qp-hero:#242824;--qp-bar:#ACC447;--qp-bar-soft:#3B4335;--qp-hero-border:#3B4038;
+}
+html[data-theme] body .brand:before{background:var(--qp-logo-bg)!important;color:var(--qp-logo-text)!important}
+html[data-theme] body .nav button.active,html[data-theme] body .qp-tabs button.selected{color:var(--qp-text)!important;border-bottom-color:var(--qp-highlight)!important}
+html[data-theme] body .nav button.active .nav-icon{color:var(--qp-text)!important}
+html[data-theme] body .nav button.active .nav-icon svg,html[data-theme] body .qp-tabs button.selected svg{color:var(--qp-accent)!important}
+html[data-theme] body .demo-pill.live{color:var(--qp-text)!important;background:var(--qp-soft)!important;border-color:var(--qp-line)!important}
+html[data-theme] body .demo-pill.live:before{background:var(--qp-highlight)!important}
+html[data-theme] body .theme-toggle,html[data-theme] body .demo-pill{border-color:var(--qp-line)!important}
+html[data-theme] body .theme-toggle{color:var(--qp-text)!important}
+html[data-theme] body .qp-number b{color:var(--qp-text)!important}
+html[data-theme] body .qp-estimate-header{background:var(--qp-soft)!important;color:var(--qp-muted)!important}
+html[data-theme] body .qp-more>summary::after{color:var(--qp-accent)!important}
+html[data-theme] body .qp-forecast-date input:focus-visible{outline-color:var(--qp-accent)!important}
+@media(max-width:720px){
+ html[data-theme] body .nav button.active{border-top-color:var(--qp-highlight)!important;border-bottom-color:transparent!important}
+ html[data-theme] body .nav{box-shadow:0 -4px 20px rgba(41,45,41,.05)!important}
+}
