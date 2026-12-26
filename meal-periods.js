@@ -117,7 +117,8 @@
   refresh();
  }
  function currentRows(){return rows(adapter.state().morningSpecials)}
- function forecastCards(host,items){
+ function forecastCards(host,items,demo=false){
+  const max=Math.max(1,...items.map(x=>x.avg??0));
   const header=node('div',undefined,'qp-estimate-header');header.setAttribute('role','row');
   for(const [label,cls] of [[host.id==='qpMorningEstimate'?'Standort':'Produktlinie','qp-col-name'],['Datengrundlage','qp-col-basis'],['Erwartete Essen','qp-col-value']]){
    const cell=node('span',label,cls);cell.setAttribute('role','columnheader');header.append(cell);
@@ -127,9 +128,9 @@
    const card=node('div',undefined,'qp-estimate');card.setAttribute('role','row');
    const name=node('div',undefined,'qp-estimate-name');name.setAttribute('role','cell');name.append(node('h3',item.name));
    const basis=item.n===0?'Noch keine Verkaufszahlen':item.n+' '+(item.basis==='weekday'?(item.n===1?'vergleichbarer Wochentag':'vergleichbare Wochentage'):(item.n===1?'erfasster Tag':'erfasste Tage'));
-   const detail=node('small',basis,'qp-estimate-basis');detail.setAttribute('role','cell');if(item.basis==='weekday'&&item.n>=10)detail.append(node('span','Gute Datenlage','qp-good-data'));
+   const detail=node('small',basis,'qp-estimate-basis');detail.setAttribute('role','cell');if(!demo&&item.basis==='weekday'&&item.n>=10)detail.append(node('span','Gute Datenlage','qp-good-data'));
    const number=node('div',fmt(item.avg),'qp-estimate-value'+(item.avg===null?' is-missing':''));number.setAttribute('role','cell');number.setAttribute('aria-label',item.avg===null?'Keine Prognose möglich':fmt(item.avg)+' erwartete Essen');
-   card.append(name,detail,number);output.push(card);
+   const track=node('div',undefined,'qv-estimate-track'),bar=node('div');track.setAttribute('aria-hidden','true');bar.style.width=(item.avg===null?0:Math.min(100,item.avg/max*100))+'%';track.append(bar);card.append(name,detail,number,track);output.push(card);
   }
   host.replaceChildren(...output);
  }
@@ -137,7 +138,7 @@
   if(!mounted)return;const date=el('qpForecastDate').value,state=adapter.state();
   el('qpForecastWeekday').textContent=validDate(date)?new Date(date+'T12:00:00Z').toLocaleDateString('de-DE',{weekday:'long',timeZone:'UTC'}):'';
   const names=adapter.lineNames(),lines=lineEstimates(state.history,names,date,state.demo,adapter.canonicalLine);
-  forecastCards(el('qpLunchEstimate'),lines);
+  forecastCards(el('qpLunchEstimate'),lines,state.demo);
   const data=currentRows();forecastCards(el('qpMorningEstimate'),SITES.map(site=>({name:site.name,...estimateCounts(data.filter(r=>r.site===site.id),date)})));
  }
  function renderBreakfast(){

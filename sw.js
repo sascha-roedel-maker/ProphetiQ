@@ -1,5 +1,5 @@
-const CACHE='qulora-v12-6-0-analysis';
-const CORE=['./manifest.webmanifest','./icon-192.png','./icon-512.png','./web-ranking-data.json','./meal-periods.js?v=12.6.0','./meal-periods.css?v=12.6.0','./qulora-analysis.js?v=12.6.0'];
+const CACHE='qulora-v12-7-0-signal';
+const CORE=['./manifest.webmanifest','./icon-192.png','./icon-512.png','./web-ranking-data.json','./meal-periods.js?v=12.7.0','./meal-periods.css?v=12.7.0','./qulora-analysis.js?v=12.7.0'];
 
 self.addEventListener('install',event=>{
   event.waitUntil(
