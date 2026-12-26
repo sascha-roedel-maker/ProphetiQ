@@ -373,3 +373,16 @@ html[data-theme] body .qp-card,html[data-theme] body .data-hero{box-shadow:none!
  #forecastPage #qpMorningCapture:not([open])>summary{min-height:44px!important}
 }
 @media(max-width:350px){.qp-date-control{gap:4px}#qpForecastWeekday{font-size:11px}.qp-forecast-date input{min-width:112px;width:112px;font-size:11px}}
+
+/* Consistent action alignment and disclosure indicators. */
+#forecastPage .qp-more>summary{position:relative;padding-right:42px!important}
+#forecastPage .qp-more>summary::after{position:absolute;right:17px;top:50%;transform:translateY(-50%);float:none}
+#forecastPage .qp-more[open]>summary{padding-right:36px!important}
+#forecastPage .qp-more[open]>summary::after{right:1px}
+#forecastPage #qpMorningCapture:not([open]){justify-self:start;width:auto}
+#forecastPage #qpMorningCapture:not([open])>summary{padding-right:17px!important}
+@media(max-width:720px){
+ #forecastPage .qp-lunch-action .btn{flex:1 1 100%!important}
+ #forecastPage #qpMorningCapture:not([open]){justify-self:stretch;width:100%;max-width:none}
+ #forecastPage #qpMorningCapture:not([open])>summary{text-align:center}
+}
