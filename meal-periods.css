@@ -683,7 +683,7 @@ html[data-theme] body #dataPage .profile-state{background:var(--qp-soft)!importa
  #analysisPage .qa-rank-photo{width:67px;height:59px}
 }
 
-/* QULORA 12.9.2 — food in natural color; kitchen craft in monochrome. */
+/* QULORA 12.9.3 — food in natural color; kitchen craft in monochrome. */
 .qv-hero .qv-photo{filter:grayscale(1)}
 #forecastPage .qv-estimate-photo{filter:none;opacity:1}
 #forecastPage .qv-estimate-photo[data-photo-kind="lunch"]{object-position:90% center}
@@ -698,7 +698,7 @@ html[data-theme] body #dataPage .profile-state{background:var(--qp-soft)!importa
  .qv-analysis-hero .qv-photo{object-position:79% 38%}
 }
 
-/* QULORA 12.9.2 — editorial refinement; compact professional controls and readable numbers. */
+/* QULORA 12.9.3 — editorial refinement; compact professional controls and readable numbers. */
 html[data-theme]{--qv-surface-shadow:0 3px 14px rgba(27,34,25,.045);--qv-corners:18px}
 html[data-theme="dark"]{--qv-surface-shadow:0 3px 14px rgba(0,0,0,.20)}
 .qv-hero{border-radius:22px;border-color:#343b31;box-shadow:0 8px 24px rgba(19,24,17,.13)}
@@ -749,3 +749,10 @@ html[data-theme] body .nav button:not(.active):hover{background:var(--qp-soft)!i
  #forecastPage .qp-estimate h3{font-size:14px!important}
  #forecastPage .qp-estimate-basis{font-size:10px!important}
 }
+
+/* QULORA 12.9.3 — the dedicated Q/plate/forecast brand mark. */
+html[data-theme] body .brand:before{content:none!important;display:none!important}
+html[data-theme] body .topbar .brand>.brand-logo{display:block!important;flex:0 0 46px!important;width:46px!important;height:46px!important;object-fit:contain;filter:none!important;opacity:1;border-radius:12px!important;background:#20251F!important;box-shadow:none!important;border:1px solid rgba(255,255,255,.045)}
+html[data-theme] body .brand-name{font-weight:850!important;letter-spacing:-.025em!important;line-height:1.04}
+@media(max-width:720px){html[data-theme] body .topbar .brand>.brand-logo{flex-basis:39px!important;width:39px!important;height:39px!important;border-radius:11px!important}html[data-theme] body .brand{gap:9px!important}}
+@media(max-width:350px){html[data-theme] body .topbar .brand>.brand-logo{flex-basis:35px!important;width:35px!important;height:35px!important}}
