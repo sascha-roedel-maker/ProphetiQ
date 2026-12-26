@@ -11,3 +11,6 @@
 ## 12.3 – Produktlinien-Prognose
 - Angezeigte Prognose je Hauptlinie bzw. Früh-Standort: arithmetischer Mittelwert der vor dem Prognosedatum erfassten gleichen Wochentage; wenn keine vorliegen, aller zuvor erfassten Tage der Linie/des Standorts. 0 ist eine Beobachtung, fehlende Werte nicht. Keine fiktive Verteilung unklassifizierter Gesamtzahlen. Demo-Linien dürfen aus Demo-Gerichten abgeleitet werden. Die Auswahl des Tages ist unabhängig von der Erfassung.
 - Verkaufshistorie und Datenpflege bleiben erreichbar; alte Trendauswertung, KI und automatische Produktionsplanung sind in der normalen Oberfläche ausgeblendet. Daten werden nicht entfernt.
+
+## 12.4 – Minimalistische Planungsansicht
+- Eine zusammenhängende Tabelle statt Einzelkarten; Betriebstag mit Wochentag, gemeinsame Spaltenüberschriften, kontrastreiche ganzzahlige Prognosen. Funktion und Datenmodell bleiben unverändert.
