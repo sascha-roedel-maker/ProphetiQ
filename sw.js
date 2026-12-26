@@ -1,5 +1,5 @@
-const CACHE='qulora-v12-9-0-editorial';
-const CORE=['./manifest.webmanifest','./icon-192.png','./icon-512.png','./web-ranking-data.json','./meal-periods.js?v=12.9.0','./meal-periods.css?v=12.9.0','./qulora-analysis.js?v=12.9.0','./assets/forecast-kitchen.webp?v=12.9.0','./assets/analysis-lunch.webp?v=12.9.0','./assets/data-kitchen.webp?v=12.9.0','./assets/editorial-fastfood.webp?v=12.9.0','./assets/editorial-greenwork.webp?v=12.9.0','./assets/editorial-crossover.webp?v=12.9.0','./assets/editorial-breakfast.webp?v=12.9.0','./assets/editorial-tops.webp?v=12.9.0','./assets/editorial-review.webp?v=12.9.0'];
+const CACHE='qulora-v12-9-2-professional';
+const CORE=['./manifest.webmanifest','./icon-192.png','./icon-512.png','./web-ranking-data.json','./meal-periods.js?v=12.9.2','./meal-periods.css?v=12.9.2','./qulora-analysis.js?v=12.9.2','./assets/forecast-kitchen.webp?v=12.9.2','./assets/forecast-flame.webp?v=12.9.2','./assets/analysis-lunch.webp?v=12.9.2','./assets/data-kitchen.webp?v=12.9.2','./assets/editorial-fastfood.webp?v=12.9.2','./assets/editorial-greenwork.webp?v=12.9.2','./assets/editorial-crossover.webp?v=12.9.2','./assets/editorial-breakfast.webp?v=12.9.2','./assets/editorial-tops.webp?v=12.9.2','./assets/editorial-review.webp?v=12.9.2'];
 
 self.addEventListener('install',event=>{
   event.waitUntil(
@@ -60,7 +60,7 @@ self.addEventListener('fetch',event=>{
 
   event.respondWith(
     caches.match(event.request).then(hit=>hit||fetch(event.request).then(async response=>{
-      if(response.ok&&/\/(?:meal-periods\.(?:js|css)|qulora-analysis\.js|assets\/(?:forecast-kitchen|analysis-lunch|data-kitchen|editorial-(?:fastfood|greenwork|crossover|breakfast|tops|review))\.webp)$/.test(url.pathname)){
+      if(response.ok&&/\/(?:meal-periods\.(?:js|css)|qulora-analysis\.js|assets\/(?:forecast-kitchen|forecast-flame|analysis-lunch|data-kitchen|editorial-(?:fastfood|greenwork|crossover|breakfast|tops|review))\.webp)$/.test(url.pathname)){
         try{const c=await caches.open(CACHE);await c.put(event.request,response.clone())}catch(e){}
       }
       return response;

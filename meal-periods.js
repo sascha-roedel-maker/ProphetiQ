@@ -124,7 +124,7 @@
   if(/^fastfood(?:\s*\d+)?$/.test(key))return 'fastfood';
   if(/^grunwerk(?:\s*\d+)?$/.test(key))return 'greenwork';
   if(/^crossover(?:\s*\d+)?$/.test(key))return 'crossover';
-  return 'tops';
+  return 'lunch';
  }
  function forecastCards(host,items,demo=false){
   const max=Math.max(1,...items.map(x=>x.avg??0));
@@ -139,7 +139,7 @@
    const basis=item.n===0?'Noch keine Verkaufszahlen':item.n+' '+(item.basis==='weekday'?(item.n===1?'vergleichbarer Wochentag':'vergleichbare Wochentage'):(item.n===1?'erfasster Tag':'erfasste Tage'));
    const detail=node('small',basis,'qp-estimate-basis');detail.setAttribute('role','cell');if(!demo&&item.basis==='weekday'&&item.n>=10)detail.append(node('span','Gute Datenlage','qp-good-data'));
    const number=node('div',fmt(item.avg),'qp-estimate-value'+(item.avg===null?' is-missing':''));number.setAttribute('role','cell');number.setAttribute('aria-label',item.avg===null?'Keine Prognose möglich':fmt(item.avg)+' erwartete Essen');
-   const track=node('div',undefined,'qv-estimate-track'),bar=node('div');track.setAttribute('aria-hidden','true');bar.style.width=(item.avg===null?0:Math.min(100,item.avg/max*100))+'%';track.append(bar);const photo=node('img',undefined,'qv-estimate-photo');photo.src='assets/editorial-'+linePhoto(host,item)+'.webp?v=12.9.0';photo.alt='';photo.setAttribute('aria-hidden','true');photo.width=800;photo.height=600;photo.decoding='async';photo.loading='lazy';card.append(name,detail,number,track,photo);output.push(card);
+   const track=node('div',undefined,'qv-estimate-track'),bar=node('div');track.setAttribute('aria-hidden','true');bar.style.width=(item.avg===null?0:Math.min(100,item.avg/max*100))+'%';track.append(bar);const photo=node('img',undefined,'qv-estimate-photo');const photoKind=linePhoto(host,item);photo.dataset.photoKind=photoKind;photo.src='assets/'+(photoKind==='lunch'?'analysis-lunch':'editorial-'+photoKind)+'.webp?v=12.9.2';photo.alt='';photo.setAttribute('aria-hidden','true');photo.width=800;photo.height=600;photo.decoding='async';photo.loading='lazy';card.append(name,detail,number,track,photo);output.push(card);
   }
   host.replaceChildren(...output);
  }
