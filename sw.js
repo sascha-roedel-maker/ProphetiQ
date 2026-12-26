@@ -1,5 +1,5 @@
-const CACHE='qulora-v12-9-2-professional';
-const CORE=['./manifest.webmanifest','./icon-192.png','./icon-512.png','./web-ranking-data.json','./meal-periods.js?v=12.9.2','./meal-periods.css?v=12.9.2','./qulora-analysis.js?v=12.9.2','./assets/forecast-kitchen.webp?v=12.9.2','./assets/forecast-flame.webp?v=12.9.2','./assets/analysis-lunch.webp?v=12.9.2','./assets/data-kitchen.webp?v=12.9.2','./assets/editorial-fastfood.webp?v=12.9.2','./assets/editorial-greenwork.webp?v=12.9.2','./assets/editorial-crossover.webp?v=12.9.2','./assets/editorial-breakfast.webp?v=12.9.2','./assets/editorial-tops.webp?v=12.9.2','./assets/editorial-review.webp?v=12.9.2'];
+const CACHE='qulora-v12-9-3-brand';
+const CORE=['./manifest.webmanifest?v=12.9.3','./assets/qulora-mark-192.png','./assets/qulora-mark-512.png','./web-ranking-data.json','./meal-periods.js?v=12.9.3','./meal-periods.css?v=12.9.3','./qulora-analysis.js?v=12.9.3','./assets/forecast-kitchen.webp?v=12.9.3','./assets/forecast-flame.webp?v=12.9.3','./assets/analysis-lunch.webp?v=12.9.3','./assets/data-kitchen.webp?v=12.9.3','./assets/editorial-fastfood.webp?v=12.9.3','./assets/editorial-greenwork.webp?v=12.9.3','./assets/editorial-crossover.webp?v=12.9.3','./assets/editorial-breakfast.webp?v=12.9.3','./assets/editorial-tops.webp?v=12.9.3','./assets/editorial-review.webp?v=12.9.3'];
 
 self.addEventListener('install',event=>{
   event.waitUntil(
@@ -60,7 +60,7 @@ self.addEventListener('fetch',event=>{
 
   event.respondWith(
     caches.match(event.request).then(hit=>hit||fetch(event.request).then(async response=>{
-      if(response.ok&&/\/(?:meal-periods\.(?:js|css)|qulora-analysis\.js|assets\/(?:forecast-kitchen|forecast-flame|analysis-lunch|data-kitchen|editorial-(?:fastfood|greenwork|crossover|breakfast|tops|review))\.webp)$/.test(url.pathname)){
+      if(response.ok&&/\/(?:meal-periods\.(?:js|css)|qulora-analysis\.js|manifest\.webmanifest|assets\/qulora-mark-(?:192|512)\.png|assets\/(?:forecast-kitchen|forecast-flame|analysis-lunch|data-kitchen|editorial-(?:fastfood|greenwork|crossover|breakfast|tops|review))\.webp)$/.test(url.pathname)){
         try{const c=await caches.open(CACHE);await c.put(event.request,response.clone())}catch(e){}
       }
       return response;
