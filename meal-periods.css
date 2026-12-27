@@ -780,3 +780,8 @@ html[data-theme] body .brand-name{font-weight:850!important;letter-spacing:-.025
 @media(max-width:420px){#analysisPage .qa-rank-controls{gap:8px}#analysisPage .qa-period-switch button{padding:10px 8px}#analysisPage .qa-rank-controls .qa-line-label{min-width:105px}#analysisPage .qa-week-table th:first-child{width:34%}}
 
 #analysisPage .qa-week-table tfoot th{overflow-wrap:anywhere;line-height:1.35}
+
+/* Five lunch product lines need full-width, legible cards at tablet sizes. */
+#forecastPage #qpLunchEstimate .qp-estimate-value:not(.is-missing)::after{content:"Portionen erwartet"}
+@media(min-width:721px) and (max-width:959px){#forecastPage #qpLunchEstimate{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(min-width:960px){#forecastPage #qpLunchEstimate{grid-template-columns:repeat(3,minmax(0,1fr))!important}#forecastPage #qpLunchEstimate:has(.qp-estimate:nth-child(6):last-child){grid-template-columns:repeat(6,minmax(0,1fr))!important}#forecastPage #qpLunchEstimate:has(.qp-estimate:nth-child(6):last-child) .qp-estimate{grid-column:span 2}#forecastPage #qpLunchEstimate:has(.qp-estimate:nth-child(6):last-child) .qp-estimate:nth-last-child(-n+2){grid-column:span 3}}
