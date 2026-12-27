@@ -1,5 +1,5 @@
-const CACHE='qulora-v12-10-0-service';
-const CORE=['./manifest.webmanifest?v=12.10.0','./assets/qulora-mark-192.png','./assets/qulora-mark-512.png','./web-ranking-data.json','./meal-periods.js?v=12.10.0','./meal-periods.css?v=12.10.0','./qulora-analysis.js?v=12.10.0','./assets/forecast-kitchen.webp?v=12.10.0','./assets/forecast-flame.webp?v=12.10.0','./assets/analysis-lunch.webp?v=12.10.0','./assets/data-kitchen.webp?v=12.10.0','./assets/editorial-fastfood.webp?v=12.10.0','./assets/editorial-greenwork.webp?v=12.10.0','./assets/editorial-crossover.webp?v=12.10.0','./assets/editorial-breakfast.webp?v=12.10.0','./assets/editorial-tops.webp?v=12.10.0','./assets/editorial-review.webp?v=12.10.0'];
+const CACHE='qulora-v12-11-0-product-lines';
+const CORE=['./manifest.webmanifest?v=12.11.0','./assets/qulora-mark-192.png','./assets/qulora-mark-512.png','./web-ranking-data.json','./meal-periods.js?v=12.11.0','./meal-periods.css?v=12.11.0','./qulora-analysis.js?v=12.11.0','./assets/forecast-kitchen.webp?v=12.11.0','./assets/forecast-flame.webp?v=12.11.0','./assets/analysis-lunch.webp?v=12.11.0','./assets/data-kitchen.webp?v=12.11.0','./assets/editorial-fastfood.webp?v=12.11.0','./assets/editorial-greenwork.webp?v=12.11.0','./assets/editorial-crossover.webp?v=12.11.0','./assets/editorial-breakfast.webp?v=12.11.0','./assets/editorial-tops.webp?v=12.11.0','./assets/editorial-review.webp?v=12.11.0','./assets/editorial-salatbowl.webp?v=12.11.0','./assets/editorial-dessert.webp?v=12.11.0'];
 
 self.addEventListener('install',event=>{
   event.waitUntil(
@@ -60,7 +60,7 @@ self.addEventListener('fetch',event=>{
 
   event.respondWith(
     caches.match(event.request).then(hit=>hit||fetch(event.request).then(async response=>{
-      if(response.ok&&/\/(?:meal-periods\.(?:js|css)|qulora-analysis\.js|manifest\.webmanifest|assets\/qulora-mark-(?:192|512)\.png|assets\/(?:forecast-kitchen|forecast-flame|analysis-lunch|data-kitchen|editorial-(?:fastfood|greenwork|crossover|breakfast|tops|review))\.webp)$/.test(url.pathname)){
+      if(response.ok&&/\/(?:meal-periods\.(?:js|css)|qulora-analysis\.js|manifest\.webmanifest|assets\/qulora-mark-(?:192|512)\.png|assets\/(?:forecast-kitchen|forecast-flame|analysis-lunch|data-kitchen|editorial-(?:fastfood|greenwork|crossover|breakfast|tops|review|salatbowl|dessert))\.webp)$/.test(url.pathname)){
         try{const c=await caches.open(CACHE);await c.put(event.request,response.clone())}catch(e){}
       }
       return response;

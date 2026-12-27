@@ -18,6 +18,25 @@
   const line=norm(typeof x==='object'?x?.line:x);
   return ['morning','breakfast','fruh','fruhstuck'].includes(period)||/fruhstuck|fruehstueck|zwischenverpflegung|\bzv\b|\bmorgens?\b|\bbreakfast\b/.test(line);
  }
+ const DEFAULT_LUNCH_LINES=Object.freeze(['Fastfood','Grünwerk','Crossover','Salatbowl','Dessert']);
+ function canonicalLunchLine(x){
+  const key=norm(x);if(/^fastfood(?:\s*1)?$/.test(key))return 'Fastfood';if(/^grunwerk(?:\s*2)?$/.test(key))return 'Grünwerk';if(/^crossover(?:\s*3)?$/.test(key))return 'Crossover';
+  if(/^(?:salat[\s-]*bowls?|bowls?|stadtgarten)(?:\s*4)?$/.test(key))return 'Salatbowl';
+  if(/^desserts?(?:\s*\d+)?$/.test(key))return 'Dessert';
+  return clean(x);
+ }
+ function isTrackedExtra(x){return ['Salatbowl','Dessert'].includes(canonicalLunchLine(x));}
+ function isForecastLine(x){return !!clean(x)&&(!isSupplement(x)||isTrackedExtra(x))&&!/^(roth|schwabach)$/i.test(clean(x));}
+ function migrateLineProfile(profile){
+  const old=Array.isArray(profile?.productLines)?profile.productLines:[];if(profile?.lineSchema===1)return profile;
+  const lines=old.map(row=>({...row,name:canonicalLunchLine(row.name)}));
+  if(lines.some(x=>x.name))for(const name of (lines.some(x=>isForecastLine(x.name))?DEFAULT_LUNCH_LINES.slice(3):DEFAULT_LUNCH_LINES))if(!lines.some(x=>x.name===name))lines.push({name,keywords:[]});
+  return {...profile,productLines:lines,lineSchema:1};
+ }
+ function lineCount(row,name,canonical=canonicalLunchLine){
+  const matches=Object.entries(row?.productLines||{}).filter(([k,v])=>norm(canonical(k))===norm(name)&&Number.isSafeInteger(v)&&v>=0);
+  return (matches.find(([k])=>norm(k)===norm(name))||matches[0])?.[1]??null;
+ }
  function isSupplement(x){return isMorning(x)||/dessert|kaffee|snack|^kl\.? salat$|^gast(?:\s|$)/.test(norm(x))}
  function rows(raw){
   const unique=new Map();
@@ -55,12 +74,12 @@
   }
   return [...map.values()].map(g=>{const r=g.rows.sort((a,b)=>a.date.localeCompare(b.date));return{name:g.name,n:r.length,avg:avg(r.map(x=>x.sold)),min:Math.min(...r.map(x=>x.sold)),max:Math.max(...r.map(x=>x.sold)),last:r[r.length-1].sold}}).sort((a,b)=>b.avg-a.avg||a.name.localeCompare(b.name));
  }
- function lunchWeek(history,state={}){
-  // Only actual, recorded lunch main-line quantities. Unclassified totals
-  // are not quietly labelled lunch. Do not modify the legacy forecast.
+ function lunchWeek(history,state={},names=DEFAULT_LUNCH_LINES,canonical=canonicalLunchLine){
+  // Sum each selected, recorded lunchtime line once; no unclassified totals.
+  const unique=[...new Set(names.map(canonical).filter(isForecastLine))];
   return lunchSchedule(week((Array.isArray(history)?history:[]).flatMap(h=>{
-   const lines=Object.entries(h.productLines||{}).filter(([k,v])=>/^(fastfood(?: 1)?|grunwerk(?: 2)?|crossover(?: 3)?)$/.test(norm(k))&&typeof v==='number'&&Number.isSafeInteger(v)&&v>=0);
-   return lines.length?[{date:h.date,sold:lines.reduce((s,[,v])=>s+v,0)}]:[];
+   const counts=unique.map(name=>lineCount(h,name,canonical)).filter(v=>v!==null);
+   return counts.length?[{date:h.date,sold:counts.reduce((s,v)=>s+v,0)}]:[];
   })),state);
  }
  // A transparent forecast: comparable recorded weekdays, otherwise all recorded prior days.
@@ -71,15 +90,15 @@
   const chosen=same.length?same:all;
   return {avg:avg(chosen.map(([,sold])=>sold)),n:chosen.length,basis:same.length?'weekday':chosen.length?'all':'none'};
  }
- function lineEstimates(history,names,date,demo=false,canonical=x=>x,state={}){
-  const unique=[...new Map(names.filter(x=>clean(x)&&!isSupplement(x)&&!/^(roth|schwabach)$/i.test(clean(x))).map(x=>[norm(canonical(x)),canonical(x)])).values()];
+ function lineEstimates(history,names,date,demo=false,canonical=canonicalLunchLine,state={}){
+  const unique=[...new Map(names.map(canonical).filter(isForecastLine).map(x=>[norm(x),x])).values()];
   return unique.map(name=>{
    const counts=[];
    for(const h of history||[]){
     if(!lunchOpen(h?.date,state))continue;
-    const entries=Object.entries(h.productLines||{}).filter(([k,v])=>norm(canonical(k))===norm(name)&&Number.isSafeInteger(v)&&v>=0);
-    if(entries.length){const match=entries.find(([k])=>norm(k)===norm(name))||entries[0];counts.push({date:h.date,sold:match[1]});continue}
-    if(demo){const valid=(h.dishes||[]).filter(d=>!isSupplement(d?.line)&&!isMorning(d)&&norm(canonical(d?.line))===norm(name)&&Number.isSafeInteger(d.sold)&&d.sold>=0);if(valid.length)counts.push({date:h.date,sold:valid.reduce((sum,d)=>sum+d.sold,0)})}
+    const count=lineCount(h,name,canonical);
+    if(count!==null){counts.push({date:h.date,sold:count});continue}
+    if(demo){const valid=(h.dishes||[]).filter(d=>isForecastLine(canonical(d?.line))&&!isMorning(d)&&norm(canonical(d?.line))===norm(name)&&Number.isSafeInteger(d.sold)&&d.sold>=0);if(valid.length)counts.push({date:h.date,sold:valid.reduce((sum,d)=>sum+d.sold,0)})}
    }
    return{name,...(lunchOpen(date,state)?estimateCounts(counts,date):{avg:null,n:0,basis:'closed',closed:true})};
   });
@@ -127,12 +146,14 @@
   if(/^fastfood(?:\s*\d+)?$/.test(key))return 'fastfood';
   if(/^grunwerk(?:\s*\d+)?$/.test(key))return 'greenwork';
   if(/^crossover(?:\s*\d+)?$/.test(key))return 'crossover';
+  if(canonicalLunchLine(item.name)==='Salatbowl')return 'salatbowl';
+  if(canonicalLunchLine(item.name)==='Dessert')return 'dessert';
   return 'lunch';
  }
  function forecastCards(host,items,demo=false){
   const max=Math.max(1,...items.map(x=>x.avg??0));
   const header=node('div',undefined,'qp-estimate-header');header.setAttribute('role','row');
-  for(const [label,cls] of [[host.id==='qpMorningEstimate'?'Standort':'Produktlinie','qp-col-name'],['Datengrundlage','qp-col-basis'],['Erwartete Essen','qp-col-value']]){
+  for(const [label,cls] of [[host.id==='qpMorningEstimate'?'Standort':'Produktlinie','qp-col-name'],['Datengrundlage','qp-col-basis'],['Erwartete Portionen','qp-col-value']]){
    const cell=node('span',label,cls);cell.setAttribute('role','columnheader');header.append(cell);
   }
   const output=[header];
@@ -141,8 +162,8 @@
    const name=node('div',undefined,'qp-estimate-name');name.setAttribute('role','cell');name.append(node('h3',item.name));
    const basis=item.n===0?'Noch keine Verkaufszahlen':item.n+' '+(item.basis==='weekday'?(item.n===1?'vergleichbarer Wochentag':'vergleichbare Wochentage'):(item.n===1?'erfasster Tag':'erfasste Tage'));
    const detail=node('small',basis,'qp-estimate-basis');detail.setAttribute('role','cell');if(!demo&&item.basis==='weekday'&&item.n>=10)detail.append(node('span','Gute Datenlage','qp-good-data'));
-   const number=node('div',fmt(item.avg),'qp-estimate-value'+(item.avg===null?' is-missing':''));number.setAttribute('role','cell');number.setAttribute('aria-label',item.avg===null?'Keine Prognose möglich':fmt(item.avg)+' erwartete Essen');
-   const track=node('div',undefined,'qv-estimate-track'),bar=node('div');track.setAttribute('aria-hidden','true');bar.style.width=(item.avg===null?0:Math.min(100,item.avg/max*100))+'%';track.append(bar);const photo=node('img',undefined,'qv-estimate-photo');const photoKind=linePhoto(host,item);photo.dataset.photoKind=photoKind;photo.src='assets/'+(photoKind==='lunch'?'analysis-lunch':'editorial-'+photoKind)+'.webp?v=12.10.0';photo.alt='';photo.setAttribute('aria-hidden','true');photo.width=800;photo.height=600;photo.decoding='async';photo.loading='lazy';card.append(name,detail,number,track,photo);output.push(card);
+   const number=node('div',fmt(item.avg),'qp-estimate-value'+(item.avg===null?' is-missing':''));number.setAttribute('role','cell');number.setAttribute('aria-label',item.avg===null?'Keine Prognose möglich':fmt(item.avg)+' erwartete Portionen');
+   const track=node('div',undefined,'qv-estimate-track'),bar=node('div');track.setAttribute('aria-hidden','true');bar.style.width=(item.avg===null?0:Math.min(100,item.avg/max*100))+'%';track.append(bar);const photo=node('img',undefined,'qv-estimate-photo');const photoKind=linePhoto(host,item);photo.dataset.photoKind=photoKind;photo.src='assets/'+(photoKind==='lunch'?'analysis-lunch':'editorial-'+photoKind)+'.webp?v=12.11.0';photo.alt='';photo.setAttribute('aria-hidden','true');photo.width=800;photo.height=600;photo.decoding='async';photo.loading='lazy';card.append(name,detail,number,track,photo);output.push(card);
   }
   host.replaceChildren(...output);
  }
@@ -167,12 +188,12 @@
  }
  function renderLunch(){
   const state=adapter.state(),host=el('qpLunchWeek'),listHost=el('qpLunchDishList');
-  const card=section('Essenszahlen');card.classList.add('qp-hero-card');
-  const historical=state.demo?lunchSchedule(week((state.history||[]).filter(h=>Number.isSafeInteger(h.total)&&h.total>=0).map(h=>({date:h.date,sold:h.total}))),state):lunchWeek(state.history,state);
-  card.append(metricView(historical,'Essen'),node('h4','Ø Essenszahl je Wochentag'),weekView(historical));
-  const note=node('details',undefined,'qp-data-note'),summary=node('summary',state.demo?'Beispieldaten · keine echten Betriebszahlen':'Datenbasis');note.append(summary,node('p',state.demo?'Die Werte dienen zur Illustration der Funktionen.':'Hier zählen nur Fastfood, Grünwerk und Crossover. Unzugeordnete Gesamtzahlen bleiben außen vor; die bisherige Prognose nutzt weiterhin ihre ursprüngliche Datenbasis.'));card.append(note);
+  const card=section('Portionszahlen');card.classList.add('qp-hero-card');
+  const historical=state.demo?lunchSchedule(week((state.history||[]).filter(h=>Number.isSafeInteger(h.total)&&h.total>=0).map(h=>({date:h.date,sold:h.total}))),state):lunchWeek(state.history,state,adapter.lineNames(),adapter.canonicalLine);
+  card.append(metricView(historical,'Portionen'),node('h4','Ø Portionszahl je Wochentag'),weekView(historical));
+  const note=node('details',undefined,'qp-data-note'),summary=node('summary',state.demo?'Beispieldaten · keine echten Betriebszahlen':'Datenbasis');note.append(summary,node('p',state.demo?'Die Werte dienen zur Illustration der Funktionen.':'Summe der erfassten Mittags-Produktlinien einschließlich Dessert. Unzugeordnete Gesamtzahlen bleiben außen vor; Portionen sind nicht gleich Gästezahl.'));card.append(note);
   host.replaceChildren(card);
-  const result=adapter.lunchObservations().filter(x=>!isMorning(x)&&!isSupplement(x.line)&&x.mealPeriod!=='dessert'&&x.sold!==null&&x.sold!==undefined&&x.sold!=='').map(x=>({...x,sold:Number(x.sold)}));
+  const result=adapter.lunchObservations().filter(x=>!isMorning(x)&&isForecastLine(adapter.canonicalLine(x.line))&&x.sold!==null&&x.sold!==undefined&&x.sold!=='').map(x=>({...x,sold:Number(x.sold)}));
   listHost.replaceChildren(dishView(dishes(result,el('qpLunchQuery').value)));
  }
  function populateDate(){
@@ -207,5 +228,5 @@
   for(const key of ['Forecast','Menu'])for(const p of ['morning','lunch'])el('qp'+key+p).addEventListener('click',()=>showPeriod(p));
   populateDate();showPeriod('lunch');
  }
- return{lunchOpen,lunchDays,isMorning,isSupplement,rows,saveDay,week,dishes,lunchWeek,estimateCounts,lineEstimates,formatPortions:fmt,mount,refresh,populateDate};
+ return{DEFAULT_LUNCH_LINES,canonicalLunchLine,isTrackedExtra,isForecastLine,migrateLineProfile,lineCount,lunchOpen,lunchDays,isMorning,isSupplement,rows,saveDay,week,dishes,lunchWeek,estimateCounts,lineEstimates,formatPortions:fmt,mount,refresh,populateDate};
 });
