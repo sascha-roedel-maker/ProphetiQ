@@ -683,7 +683,7 @@ html[data-theme] body #dataPage .profile-state{background:var(--qp-soft)!importa
  #analysisPage .qa-rank-photo{width:67px;height:59px}
 }
 
-/* QULORA 12.11.1 — food in natural color; kitchen craft in monochrome. */
+/* QULORA 12.11.2 — food in natural color; kitchen craft in monochrome. */
 .qv-hero .qv-photo{filter:grayscale(1)}
 #forecastPage .qv-estimate-photo{filter:none;opacity:1}
 #forecastPage .qv-estimate-photo[data-photo-kind="lunch"]{object-position:90% center}
@@ -698,7 +698,7 @@ html[data-theme] body #dataPage .profile-state{background:var(--qp-soft)!importa
  .qv-analysis-hero .qv-photo{object-position:79% 38%}
 }
 
-/* QULORA 12.11.1 — editorial refinement; compact professional controls and readable numbers. */
+/* QULORA 12.11.2 — editorial refinement; compact professional controls and readable numbers. */
 html[data-theme]{--qv-surface-shadow:0 3px 14px rgba(27,34,25,.045);--qv-corners:18px}
 html[data-theme="dark"]{--qv-surface-shadow:0 3px 14px rgba(0,0,0,.20)}
 .qv-hero{border-radius:22px;border-color:#343b31;box-shadow:0 8px 24px rgba(19,24,17,.13)}
@@ -750,7 +750,7 @@ html[data-theme] body .nav button:not(.active):hover{background:var(--qp-soft)!i
  #forecastPage .qp-estimate-basis{font-size:10px!important}
 }
 
-/* QULORA 12.11.1 — the dedicated Q/plate/forecast brand mark. */
+/* QULORA 12.11.2 — the dedicated Q/plate/forecast brand mark. */
 html[data-theme] body .brand:before{content:none!important;display:none!important}
 html[data-theme] body .topbar .brand>.brand-logo{display:block!important;flex:0 0 46px!important;width:46px!important;height:46px!important;object-fit:contain;filter:none!important;opacity:1;border-radius:12px!important;background:#20251F!important;box-shadow:none!important;border:1px solid rgba(255,255,255,.045)}
 html[data-theme] body .brand-name{font-weight:850!important;letter-spacing:-.025em!important;line-height:1.04}
@@ -763,12 +763,7 @@ html[data-theme] body .brand-name{font-weight:850!important;letter-spacing:-.025
 #analysisPage .qa-period-switch button{flex:1;border:0;border-radius:9px;padding:10px 12px;background:transparent;color:var(--qp-muted);font:inherit;font-weight:650;font-size:13px;cursor:pointer;white-space:nowrap}
 #analysisPage .qa-period-switch button.selected{background:#20251f;color:#f7f9f1}
 #analysisPage .qa-rank-controls .qa-line-label{min-width:120px;max-width:48%}
-#analysisPage .qa-top{border-top:4px solid #9ab73f}
-#analysisPage .qa-low{border-top:4px solid #ba8056}
-#analysisPage .qa-low .qa-mark{background:#f0dfce;color:#8b4e2c;font-weight:750}
-#analysisPage .qa-low .qa-track>div{background:#ba8056}
-#analysisPage .qa-top .qa-track>div{background:#93ad42}
-[data-theme=dark] #analysisPage .qa-low .qa-mark{background:#533927;color:#ffd2ae}
+
 #analysisPage .qa-week-table td.qa-week-closed{background:repeating-linear-gradient(135deg,var(--qp-soft),var(--qp-soft) 4px,var(--qp-card) 4px,var(--qp-card) 8px);color:var(--qp-muted)}
 #analysisPage .qa-week-table .qa-breakfast-row th{color:var(--qp-muted)}
 #analysisPage .qa-week-table .qa-week-subtotal th,#analysisPage .qa-week-table .qa-week-subtotal td{font-weight:750;color:var(--qp-text);border-top:2px solid #98ac53;padding-top:12px;padding-bottom:12px}
@@ -790,3 +785,34 @@ html[data-theme] body .brand-name{font-weight:850!important;letter-spacing:-.025
 #forecastPage #qpLunchEstimate .qp-estimate-value:not(.is-missing)::after{content:"Portionen erwartet"}
 @media(min-width:721px) and (max-width:959px){#forecastPage #qpLunchEstimate{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(min-width:960px){#forecastPage #qpLunchEstimate{grid-template-columns:repeat(3,minmax(0,1fr))!important}#forecastPage #qpLunchEstimate:has(.qp-estimate:nth-child(6):last-child){grid-template-columns:repeat(6,minmax(0,1fr))!important}#forecastPage #qpLunchEstimate:has(.qp-estimate:nth-child(6):last-child) .qp-estimate{grid-column:span 2}#forecastPage #qpLunchEstimate:has(.qp-estimate:nth-child(6):last-child) .qp-estimate:nth-last-child(-n+2){grid-column:span 3}}
+
+/* QULORA demand contrast: success is bright and energetic, low demand quiet. */
+#analysisPage .qa-top{
+ --qp-text:#202914;--qp-muted:#455327;--qp-line:#a6c45a;--qp-soft:rgba(255,255,255,.44);--qp-bar-soft:rgba(54,85,13,.15);
+ background:radial-gradient(ellipse at 12% 0%,rgba(255,255,255,.88),transparent 58%),linear-gradient(135deg,#e1f993 0%,#c9e762 46%,#b5d93f 100%);
+ border:1px solid #9fbf3c;box-shadow:0 12px 26px rgba(126,161,22,.20),inset 0 1px 0 rgba(255,255,255,.9);color:var(--qp-text);
+}
+#analysisPage .qa-top .qa-mark{background:#27331a;color:#defa7b;border:1px solid rgba(37,54,10,.12);box-shadow:0 3px 8px rgba(37,54,10,.20);font-weight:750}
+#analysisPage .qa-top .qa-rank-photo{filter:grayscale(1) contrast(1.13);border-color:#9cbd42;box-shadow:0 3px 12px rgba(36,54,12,.18)}
+#analysisPage .qa-top .qa-panel-head h3{color:#202914}
+#analysisPage .qa-top .qa-dish{background:rgba(255,255,255,.56);border:1px solid rgba(109,148,34,.24);padding:11px 10px;border-radius:12px;margin:6px 0 0;box-shadow:0 1px 2px rgba(39,70,6,.05)}
+#analysisPage .qa-top .qa-dish:hover,#analysisPage .qa-top .qa-dish:focus-visible{background:rgba(255,255,255,.82);outline-color:#425d15}
+#analysisPage .qa-top .qa-value b{color:#2c470e}
+#analysisPage .qa-top .qa-tag{background:rgba(45,76,15,.10);color:#354b22}
+#analysisPage .qa-top .qa-track>div{background:linear-gradient(90deg,#4f741c,#91ba29)}
+#analysisPage .qa-low{
+ --qp-text:#454946;--qp-muted:#5e625f;--qp-line:#cdd0cd;--qp-soft:#dfe1df;--qp-bar-soft:#d5d8d5;
+ background:#e9ebe9;border:1px solid #d0d3d0;box-shadow:none;color:var(--qp-text);
+}
+#analysisPage .qa-low .qa-mark{background:#d1d4d1;color:#575c58;box-shadow:none;border:1px solid #c9ccc9;font-weight:650}
+#analysisPage .qa-low .qa-panel-head h3{color:var(--qp-text)}
+#analysisPage .qa-low .qa-rank-photo{filter:grayscale(1) contrast(.77) brightness(1.08);opacity:.74;border-color:#c4c7c4;box-shadow:none}
+#analysisPage .qa-low .qa-dish{background:rgba(255,255,255,.19);border:1px solid var(--qp-line);padding:11px 10px;border-radius:12px;margin:6px 0 0;box-shadow:none}
+#analysisPage .qa-low .qa-dish:hover,#analysisPage .qa-low .qa-dish:focus-visible{background:var(--qp-soft);outline-color:#626a64}
+#analysisPage .qa-low .qa-track>div{background:#939a94}
+#analysisPage .qa-low .qa-value b{color:var(--qp-text)}
+[data-theme=dark] #analysisPage .qa-low{--qp-text:#dedfdd;--qp-muted:#b1b5b1;--qp-line:#4c504d;--qp-soft:#3c403d;--qp-bar-soft:#414642;background:#292d2a;border-color:#464b47}
+[data-theme=dark] #analysisPage .qa-low .qa-mark{background:#414642;border-color:#545a55;color:#c9ccc9}
+[data-theme=dark] #analysisPage .qa-low .qa-rank-photo{border-color:#555b56;opacity:.65}
+[data-theme=dark] #analysisPage .qa-low .qa-dish{background:rgba(0,0,0,.1)}
+[data-theme=dark] #analysisPage .qa-low .qa-dish:hover,[data-theme=dark] #analysisPage .qa-low .qa-dish:focus-visible{background:#3c403d}
