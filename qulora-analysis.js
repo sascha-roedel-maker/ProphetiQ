@@ -71,7 +71,8 @@ function weekdayMatrix(state,lines,canonical=periods.canonicalLunchLine){
  for(const line of lines){const a=[];for(const h of history){const matches=Object.entries(h.productLines||{}).filter(([l,v])=>norm(canonical(l))===norm(line)&&qty(v)!==null);if(matches.length)a.push({date:h.date,sold:(matches.find(([l])=>norm(l)===norm(line))||matches[0])[1]});}result.push(summarize(line,a));}
  for(const [site,label] of [['schwabach','Früh · Schwabach'],['roth','Früh · Roth']]){const rows=(state.morningSpecials||[]).filter(x=>x.site===site);result.push(summarize(label,rows,true));}return result;
 }
-function weekdayTotals(matrix){return Array.from({length:5},(_,i)=>{const open=matrix.map(r=>r.days[i]).filter(d=>!d.closed),known=open.filter(d=>d.avg!==null);return {total:known.length?known.reduce((sum,d)=>sum+Math.round(d.avg),0):null,partial:known.length>0&&known.length<open.length};});}
+function weekdayTotals(matrix){return Array.from({length:5},(_,i)=>{const all=matrix.map(r=>r.days[i]),open=all.filter(d=>!d.closed),known=open.filter(d=>d.avg!==null);return {total:known.length?known.reduce((sum,d)=>sum+Math.round(d.avg),0):null,partial:known.length>0&&known.length<open.length,...(all.length&&!open.length?{closed:true}:{})};});}
+function serviceWeekTotals(matrix){return {lunch:weekdayTotals(matrix.filter(r=>!r.breakfast)),breakfast:weekdayTotals(matrix.filter(r=>r.breakfast))};}
 let adapter=null,catalog=[],selected='',selectedPeriod='lunch',lastLunch='',lastBreakfast=BREAKFAST[0],limit=30,showAll=false;
 const el=id=>document.getElementById(id);
 function node(tag,txt,cls){const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n;}
@@ -88,11 +89,41 @@ function fillRank(id,rows,empty,max){const host=el(id);host.replaceChildren();if
 function renderRanks(){const rank=rankings(catalog,selected),max=Math.max(1,...rank.top.map(x=>x.avg));fillRank('qaTop',rank.top,'Noch keine Gerichte mit mindestens 3 dokumentierten Einsätzen.',max);fillRank('qaLow',rank.low,'Noch keine Gerichte mit unterdurchschnittlicher Nachfrage.',max);}
 function renderResults(){const q=el('qaSearch').value,active=!!q.trim()||showAll;el('qaOverview').hidden=active;el('qaSearchPanel').hidden=!active;el('qaClear').hidden=!active;if(!active)return;
  const results=search(catalog,q);el('qaResultsTitle').textContent=results.length+' '+(results.length===1?'Ergebnis':'Ergebnisse');const host=el('qaResults');host.replaceChildren();if(!results.length)host.append(node('p','Keine passenden Gerichte in deinen gespeicherten Daten.','qa-muted qa-empty'));else for(const r of results.slice(0,limit))host.append(dishRow(r));el('qaMore').hidden=results.length<=limit;}
-function renderWeek(lines){const host=el('qaWeek');host.replaceChildren();const table=node('table',undefined,'qa-week-table'),thead=node('thead'),head=node('tr');for(const v of ['Produktlinie / Standort','Mo','Di','Mi','Do','Fr'])head.append(node('th',v));thead.append(head);table.append(thead);const body=node('tbody'),matrix=weekdayMatrix(adapter.state(),lines,adapter.canonicalLine);
- for(const r of matrix){const tr=node('tr');if(r.breakfast)tr.className='qa-breakfast-row';const th=node('th',r.line);th.scope='row';tr.append(th);const max=Math.max(1,...r.days.map(d=>d.avg??0));for(const day of r.days){const td=node('td',format(day.avg));td.title=day.closed?'Kein Mittagsbetrieb':day.n?day.n+' erfasste Tage':'Keine Daten';if(day.closed){td.className='qa-week-closed';td.setAttribute('aria-label','Kein Mittagsbetrieb');}else if(day.avg!==null){td.className='qa-week-value';td.style.setProperty('--qa-intensity',String(.08+.27*day.avg/max));}tr.append(td);}body.append(tr);}table.append(body);
- const totals=weekdayTotals(matrix),foot=node('tfoot'),tr=node('tr'),label=node('th','Ø Gesamtportionen');label.scope='row';tr.append(label);for(const d of totals){const cell=node('td',format(d.total)+(d.partial?'*':''));if(d.partial)cell.title='Teilwert · nicht alle geöffneten Bereiche haben Daten';tr.append(cell);}foot.append(tr);table.append(foot);host.append(table);const note=node('p','Summe der angezeigten Ø-Portionen inkl. Dessert; keine Gästezahl.'+(periods.lunchDays(adapter.state()).includes(5)?'':' Freitag: nur Frühstück.')+(totals.some(d=>d.partial)?' * Teilwert: Nicht alle geöffneten Bereiche haben Daten.':''),'qa-week-note');host.append(note);}
+function renderWeek(lines){
+ const host=el('qaWeek');host.replaceChildren();
+ const table=node('table',undefined,'qa-week-table'),thead=node('thead'),head=node('tr');
+ for(const v of ['Produktlinie / Standort','Mo','Di','Mi','Do','Fr'])head.append(node('th',v));thead.append(head);table.append(thead);
+ const matrix=weekdayMatrix(adapter.state(),lines,adapter.canonicalLine),totals=serviceWeekTotals(matrix);
+ function appendGroup(rows,key,label){
+  if(!rows.length)return;
+  const body=node('tbody',undefined,'qa-week-group qa-week-group-'+key);
+  for(const r of rows){
+   const tr=node('tr');if(r.breakfast)tr.className='qa-breakfast-row';
+   const th=node('th',r.line);th.scope='row';tr.append(th);
+   const max=Math.max(1,...r.days.map(d=>d.avg??0));
+   for(const day of r.days){
+    const td=node('td',format(day.avg));td.title=day.closed?'Kein Mittagsbetrieb':day.n?day.n+' erfasste Tage':'Keine Daten';
+    if(day.closed){td.className='qa-week-closed';td.setAttribute('aria-label','Kein Mittagsbetrieb');}
+    else if(day.avg!==null){td.className='qa-week-value';td.style.setProperty('--qa-intensity',String(.08+.27*day.avg/max));}
+    tr.append(td);
+   }body.append(tr);
+  }
+  const tr=node('tr',undefined,'qa-week-subtotal qa-week-subtotal-'+key),th=node('th',label);th.scope='row';tr.append(th);
+  for(const d of totals[key]){
+   const cell=node('td',format(d.total)+(d.partial?'*':''));
+   if(d.closed){cell.className='qa-week-closed qa-subtotal-closed';cell.title='Kein Mittagsbetrieb';cell.setAttribute('aria-label','Kein Mittagsbetrieb');}
+   else if(d.partial){cell.title='Teilwert · nicht alle geöffneten Bereiche haben Daten';}
+   else if(d.total===null){cell.title='Keine Daten';}
+   tr.append(cell);
+  }body.append(tr);table.append(body);
+ }
+ appendGroup(matrix.filter(r=>!r.breakfast),'lunch','Ø Mittag gesamt');
+ appendGroup(matrix.filter(r=>r.breakfast),'breakfast','Ø Frühstück gesamt');
+ host.append(table);
+ const note=node('p','Summe der angezeigten Ø-Portionen je Service (Mittag inkl. Dessert; keine Gästezahl).'+(periods.lunchDays(adapter.state()).includes(5)?'':' Freitag: nur Frühstück.')+([...totals.lunch,...totals.breakfast].some(d=>d.partial)?' * Teilwert: Nicht alle geöffneten Bereiche haben Daten.':''),'qa-week-note');host.append(note);
+}
 function renderChoices(lines){const choices=selectedPeriod==='morning'?BREAKFAST:lines;selected=selectedPeriod==='morning'?lastBreakfast:lastLunch;if(!choices.includes(selected))selected=choices[0]||'';const select=el('qaLine');select.replaceChildren(...choices.map(x=>{const o=node('option',selectedPeriod==='morning'?x.replace('Früh · ',''):x);o.value=x;return o;}));select.value=selected;el('qaLineLabel').textContent=selectedPeriod==='morning'?'Standort':'Produktlinie';select.setAttribute('aria-label',el('qaLineLabel').textContent);for(const key of ['lunch','morning']){const b=el('qaPeriod'+key);b.classList.toggle('selected',key===selectedPeriod);b.setAttribute('aria-pressed',String(key===selectedPeriod));}renderRanks();}
 function refresh(){if(!adapter||!el('analysisPage')?.classList.contains('active'))return;catalog=buildCatalog(adapter.state(),adapter);const lines=adapter.lineNames();renderChoices(lines);renderWeek(lines);renderResults();}
 function mount(a){adapter=a;el('qaSearch').addEventListener('input',()=>{limit=30;showAll=false;renderResults();});el('qaClear').onclick=()=>{el('qaSearch').value='';showAll=false;limit=30;renderResults();};el('qaAll').onclick=()=>{showAll=true;limit=30;renderResults();};el('qaMore').onclick=()=>{limit+=30;renderResults();};el('qaLine').onchange=e=>{selected=e.target.value;if(selectedPeriod==='morning')lastBreakfast=selected;else lastLunch=selected;renderRanks();};for(const key of ['lunch','morning'])el('qaPeriod'+key).onclick=()=>{selectedPeriod=key;renderChoices(adapter.lineNames());};el('qaCloseDetail').onclick=()=>el('qaDishDialog').close();refresh();}
-return {buildCatalog,search,rankings,weekdayMatrix,weekdayTotals,archiveUploads,mount,refresh};
+return {buildCatalog,search,rankings,weekdayMatrix,weekdayTotals,serviceWeekTotals,archiveUploads,mount,refresh};
 });
