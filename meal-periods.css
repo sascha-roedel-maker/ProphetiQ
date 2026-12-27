@@ -683,7 +683,7 @@ html[data-theme] body #dataPage .profile-state{background:var(--qp-soft)!importa
  #analysisPage .qa-rank-photo{width:67px;height:59px}
 }
 
-/* QULORA 12.10.0 — food in natural color; kitchen craft in monochrome. */
+/* QULORA 12.11.0 — food in natural color; kitchen craft in monochrome. */
 .qv-hero .qv-photo{filter:grayscale(1)}
 #forecastPage .qv-estimate-photo{filter:none;opacity:1}
 #forecastPage .qv-estimate-photo[data-photo-kind="lunch"]{object-position:90% center}
@@ -698,7 +698,7 @@ html[data-theme] body #dataPage .profile-state{background:var(--qp-soft)!importa
  .qv-analysis-hero .qv-photo{object-position:79% 38%}
 }
 
-/* QULORA 12.10.0 — editorial refinement; compact professional controls and readable numbers. */
+/* QULORA 12.11.0 — editorial refinement; compact professional controls and readable numbers. */
 html[data-theme]{--qv-surface-shadow:0 3px 14px rgba(27,34,25,.045);--qv-corners:18px}
 html[data-theme="dark"]{--qv-surface-shadow:0 3px 14px rgba(0,0,0,.20)}
 .qv-hero{border-radius:22px;border-color:#343b31;box-shadow:0 8px 24px rgba(19,24,17,.13)}
@@ -750,7 +750,7 @@ html[data-theme] body .nav button:not(.active):hover{background:var(--qp-soft)!i
  #forecastPage .qp-estimate-basis{font-size:10px!important}
 }
 
-/* QULORA 12.10.0 — the dedicated Q/plate/forecast brand mark. */
+/* QULORA 12.11.0 — the dedicated Q/plate/forecast brand mark. */
 html[data-theme] body .brand:before{content:none!important;display:none!important}
 html[data-theme] body .topbar .brand>.brand-logo{display:block!important;flex:0 0 46px!important;width:46px!important;height:46px!important;object-fit:contain;filter:none!important;opacity:1;border-radius:12px!important;background:#20251F!important;box-shadow:none!important;border:1px solid rgba(255,255,255,.045)}
 html[data-theme] body .brand-name{font-weight:850!important;letter-spacing:-.025em!important;line-height:1.04}
@@ -778,3 +778,10 @@ html[data-theme] body .brand-name{font-weight:850!important;letter-spacing:-.025
 .qp-closed-service .qp-closed-label{display:block;color:var(--qp-muted);font-size:12px;font-weight:650;margin-bottom:8px}.qp-closed-service h3{margin:0 0 8px;font-size:23px}.qp-closed-service p{margin:0;color:var(--qp-muted);font-size:14px;line-height:1.5}
 #qpLunchCaptureAction[hidden]{display:none!important}.qp-service-setting{display:flex;align-items:center;gap:12px;padding:14px 0;color:var(--qp-text);cursor:pointer}.qp-service-setting input{width:20px;height:20px;accent-color:#98b443;flex:none}.qp-service-setting span{display:grid;gap:4px}.qp-service-setting small{color:var(--qp-muted);font-size:12px}
 @media(max-width:420px){#analysisPage .qa-rank-controls{gap:8px}#analysisPage .qa-period-switch button{padding:10px 8px}#analysisPage .qa-rank-controls .qa-line-label{min-width:105px}#analysisPage .qa-week-table th:first-child{width:34%}}
+
+#analysisPage .qa-week-table tfoot th{overflow-wrap:anywhere;line-height:1.35}
+
+/* Five lunch product lines need full-width, legible cards at tablet sizes. */
+#forecastPage #qpLunchEstimate .qp-estimate-value:not(.is-missing)::after{content:"Portionen erwartet"}
+@media(min-width:721px) and (max-width:959px){#forecastPage #qpLunchEstimate{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(min-width:960px){#forecastPage #qpLunchEstimate{grid-template-columns:repeat(3,minmax(0,1fr))!important}#forecastPage #qpLunchEstimate:has(.qp-estimate:nth-child(6):last-child){grid-template-columns:repeat(6,minmax(0,1fr))!important}#forecastPage #qpLunchEstimate:has(.qp-estimate:nth-child(6):last-child) .qp-estimate{grid-column:span 2}#forecastPage #qpLunchEstimate:has(.qp-estimate:nth-child(6):last-child) .qp-estimate:nth-last-child(-n+2){grid-column:span 3}}
