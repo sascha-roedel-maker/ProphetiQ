@@ -28,4 +28,10 @@ const lines=p.lineEstimates([{date:'2026-12-14',total:999,productLines:{Fastfood
 assert.deepEqual(lines.map(x=>[x.name,x.avg,x.n]),[['Fastfood',20.5,2],['Grünwerk',10,1],['Crossover',null,0]]);
 assert.equal(p.lineEstimates([{date:'2026-12-14',total:40,dishes:[{name:'a',line:'Fastfood',sold:20}]}],['Fastfood'],'2026-12-21',false)[0].avg,null);
 assert.equal(p.lineEstimates([{date:'2026-12-14',total:40,dishes:[{name:'a',line:'Fastfood',sold:20}]}],['Fastfood'],'2026-12-21',true)[0].avg,20);
+assert.equal(p.lunchOpen('2026-12-25',{}),false);
+assert.equal(p.lunchOpen('2026-12-25',{siteProfile:{fridayLunch:true}}),true);
+assert.equal(p.lunchOpen('2026-12-26',{siteProfile:{fridayLunch:true}}),false);
+assert.equal(p.lineEstimates([{date:'2026-12-18',productLines:{Fastfood:100}}],['Fastfood'],'2026-12-25')[0].basis,'closed');
+assert.equal(p.lineEstimates([{date:'2026-12-18',productLines:{Fastfood:100}},{date:'2026-12-17',productLines:{Fastfood:20}}],['Fastfood'],'2026-12-21')[0].avg,20);
+assert.equal(p.lunchWeek([{date:'2026-12-18',productLines:{Fastfood:100}}])[4].closed,true);
 console.log('Meal periods: all tests passed');
