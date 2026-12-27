@@ -10,16 +10,22 @@
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "assets/qulora-mark-192.png",
+      "src": "assets/qulora-emblem-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "assets/qulora-mark-512.png",
+      "src": "assets/qulora-emblem-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "assets/qulora-emblem-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
